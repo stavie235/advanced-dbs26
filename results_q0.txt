@@ -1,0 +1,417 @@
+>>> infer, epanalipsi 1
+RESULT mode=infer rep=1 seconds=11.24
+Row(year=2005, avg_stars=3.9, n_reviews=854)
+Row(year=2006, avg_stars=3.995, n_reviews=3853)
+Row(year=2007, avg_stars=3.864, n_reviews=15363)
+Row(year=2008, avg_stars=3.799, n_reviews=48226)
+Row(year=2009, avg_stars=3.719, n_reviews=74387)
+Row(year=2010, avg_stars=3.721, n_reviews=138587)
+Row(year=2011, avg_stars=3.705, n_reviews=230813)
+Row(year=2012, avg_stars=3.679, n_reviews=286570)
+Row(year=2013, avg_stars=3.684, n_reviews=383950)
+Row(year=2014, avg_stars=3.723, n_reviews=522275)
+Row(year=2015, avg_stars=3.742, n_reviews=688415)
+Row(year=2016, avg_stars=3.766, n_reviews=758882)
+Row(year=2017, avg_stars=3.779, n_reviews=820048)
+Row(year=2018, avg_stars=3.781, n_reviews=906362)
+Row(year=2019, avg_stars=3.767, n_reviews=907284)
+Row(year=2020, avg_stars=3.783, n_reviews=554557)
+Row(year=2021, avg_stars=3.705, n_reviews=618189)
+Row(year=2022, avg_stars=3.705, n_reviews=31665)
+===== explain (infer) =====
+== Physical Plan ==
+AdaptiveSparkPlan (19)
++- == Final Plan ==
+   ResultQueryStage (12)
+   +- * Sort (11)
+      +- AQEShuffleRead (10), coalesced
+         +- ShuffleQueryStage (9), Statistics(sizeInBytes=576.0 B, rowCount=18)
+            +- Exchange (8)
+               +- * HashAggregate (7)
+                  +- AQEShuffleRead (6), coalesced
+                     +- ShuffleQueryStage (5), Statistics(sizeInBytes=26.2 KiB, rowCount=671)
+                        +- Exchange (4)
+                           +- * HashAggregate (3)
+                              +- * Project (2)
+                                 +- Scan json  (1)
++- == Initial Plan ==
+   Sort (18)
+   +- Exchange (17)
+      +- HashAggregate (16)
+         +- Exchange (15)
+            +- HashAggregate (14)
+               +- Project (13)
+                  +- Scan json  (1)
+
+
+(1) Scan json 
+Output [2]: [date#8, stars#11]
+Batched: false
+Location: InMemoryFileIndex [file:/home/stavie/advdb/raw/yelp_academic_dataset_review.json]
+ReadSchema: struct<date:string,stars:double>
+
+(2) Project [codegen id : 1]
+Output [2]: [stars#11, year(cast(cast(date#8 as timestamp) as date)) AS year#16]
+Input [2]: [date#8, stars#11]
+
+(3) HashAggregate [codegen id : 1]
+Input [2]: [stars#11, year#16]
+Keys [1]: [year#16]
+Functions [2]: [partial_avg(stars#11), partial_count(1)]
+Aggregate Attributes [3]: [sum#31, count#32L, count#33L]
+Results [4]: [year#16, sum#34, count#35L, count#36L]
+
+(4) Exchange
+Input [4]: [year#16, sum#34, count#35L, count#36L]
+Arguments: hashpartitioning(year#16, 200), ENSURE_REQUIREMENTS, [plan_id=40]
+
+(5) ShuffleQueryStage
+Output [4]: [year#16, sum#34, count#35L, count#36L]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [4]: [year#16, sum#34, count#35L, count#36L]
+Arguments: coalesced
+
+(7) HashAggregate [codegen id : 2]
+Input [4]: [year#16, sum#34, count#35L, count#36L]
+Keys [1]: [year#16]
+Functions [2]: [avg(stars#11), count(1)]
+Aggregate Attributes [2]: [avg(stars#11)#30, count(1)#29L]
+Results [3]: [year#16, round(avg(stars#11)#30, 3) AS avg_stars#17, count(1)#29L AS n_reviews#18L]
+
+(8) Exchange
+Input [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: rangepartitioning(year#16 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=69]
+
+(9) ShuffleQueryStage
+Output [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: 1
+
+(10) AQEShuffleRead
+Input [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: coalesced
+
+(11) Sort [codegen id : 3]
+Input [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: [year#16 ASC NULLS FIRST], true, 0
+
+(12) ResultQueryStage
+Output [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: 2
+
+(13) Project
+Output [2]: [stars#11, year(cast(cast(date#8 as timestamp) as date)) AS year#16]
+Input [2]: [date#8, stars#11]
+
+(14) HashAggregate
+Input [2]: [stars#11, year#16]
+Keys [1]: [year#16]
+Functions [2]: [partial_avg(stars#11), partial_count(1)]
+Aggregate Attributes [3]: [sum#31, count#32L, count#33L]
+Results [4]: [year#16, sum#34, count#35L, count#36L]
+
+(15) Exchange
+Input [4]: [year#16, sum#34, count#35L, count#36L]
+Arguments: hashpartitioning(year#16, 200), ENSURE_REQUIREMENTS, [plan_id=20]
+
+(16) HashAggregate
+Input [4]: [year#16, sum#34, count#35L, count#36L]
+Keys [1]: [year#16]
+Functions [2]: [avg(stars#11), count(1)]
+Aggregate Attributes [2]: [avg(stars#11)#30, count(1)#29L]
+Results [3]: [year#16, round(avg(stars#11)#30, 3) AS avg_stars#17, count(1)#29L AS n_reviews#18L]
+
+(17) Exchange
+Input [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: rangepartitioning(year#16 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=23]
+
+(18) Sort
+Input [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: [year#16 ASC NULLS FIRST], true, 0
+
+(19) AdaptiveSparkPlan
+Output [3]: [year#16, avg_stars#17, n_reviews#18L]
+Arguments: isFinalPlan=true
+
+
+>>> infer, epanalipsi 2
+RESULT mode=infer rep=2 seconds=11.08
+>>> infer, epanalipsi 3
+RESULT mode=infer rep=3 seconds=11.33
+>>> schema, epanalipsi 1
+RESULT mode=schema rep=1 seconds=7.95
+Row(year=2005, avg_stars=3.9, n_reviews=854)
+Row(year=2006, avg_stars=3.995, n_reviews=3853)
+Row(year=2007, avg_stars=3.864, n_reviews=15363)
+Row(year=2008, avg_stars=3.799, n_reviews=48226)
+Row(year=2009, avg_stars=3.719, n_reviews=74387)
+Row(year=2010, avg_stars=3.721, n_reviews=138587)
+Row(year=2011, avg_stars=3.705, n_reviews=230813)
+Row(year=2012, avg_stars=3.679, n_reviews=286570)
+Row(year=2013, avg_stars=3.684, n_reviews=383950)
+Row(year=2014, avg_stars=3.723, n_reviews=522275)
+Row(year=2015, avg_stars=3.742, n_reviews=688415)
+Row(year=2016, avg_stars=3.766, n_reviews=758882)
+Row(year=2017, avg_stars=3.779, n_reviews=820048)
+Row(year=2018, avg_stars=3.781, n_reviews=906362)
+Row(year=2019, avg_stars=3.767, n_reviews=907284)
+Row(year=2020, avg_stars=3.783, n_reviews=554557)
+Row(year=2021, avg_stars=3.705, n_reviews=618189)
+Row(year=2022, avg_stars=3.705, n_reviews=31665)
+===== explain (schema) =====
+== Physical Plan ==
+AdaptiveSparkPlan (19)
++- == Final Plan ==
+   ResultQueryStage (12)
+   +- * Sort (11)
+      +- AQEShuffleRead (10), coalesced
+         +- ShuffleQueryStage (9), Statistics(sizeInBytes=576.0 B, rowCount=18)
+            +- Exchange (8)
+               +- * HashAggregate (7)
+                  +- AQEShuffleRead (6), coalesced
+                     +- ShuffleQueryStage (5), Statistics(sizeInBytes=26.2 KiB, rowCount=671)
+                        +- Exchange (4)
+                           +- * HashAggregate (3)
+                              +- * Project (2)
+                                 +- Scan json  (1)
++- == Initial Plan ==
+   Sort (18)
+   +- Exchange (17)
+      +- HashAggregate (16)
+         +- Exchange (15)
+            +- HashAggregate (14)
+               +- Project (13)
+                  +- Scan json  (1)
+
+
+(1) Scan json 
+Output [2]: [stars#3, date#8]
+Batched: false
+Location: InMemoryFileIndex [file:/home/stavie/advdb/raw/yelp_academic_dataset_review.json]
+ReadSchema: struct<stars:double,date:string>
+
+(2) Project [codegen id : 1]
+Output [2]: [stars#3, year(cast(cast(date#8 as timestamp) as date)) AS year#10]
+Input [2]: [stars#3, date#8]
+
+(3) HashAggregate [codegen id : 1]
+Input [2]: [stars#3, year#10]
+Keys [1]: [year#10]
+Functions [2]: [partial_avg(stars#3), partial_count(1)]
+Aggregate Attributes [3]: [sum#25, count#26L, count#27L]
+Results [4]: [year#10, sum#28, count#29L, count#30L]
+
+(4) Exchange
+Input [4]: [year#10, sum#28, count#29L, count#30L]
+Arguments: hashpartitioning(year#10, 200), ENSURE_REQUIREMENTS, [plan_id=37]
+
+(5) ShuffleQueryStage
+Output [4]: [year#10, sum#28, count#29L, count#30L]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [4]: [year#10, sum#28, count#29L, count#30L]
+Arguments: coalesced
+
+(7) HashAggregate [codegen id : 2]
+Input [4]: [year#10, sum#28, count#29L, count#30L]
+Keys [1]: [year#10]
+Functions [2]: [avg(stars#3), count(1)]
+Aggregate Attributes [2]: [avg(stars#3)#24, count(1)#23L]
+Results [3]: [year#10, round(avg(stars#3)#24, 3) AS avg_stars#11, count(1)#23L AS n_reviews#12L]
+
+(8) Exchange
+Input [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: rangepartitioning(year#10 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=66]
+
+(9) ShuffleQueryStage
+Output [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: 1
+
+(10) AQEShuffleRead
+Input [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: coalesced
+
+(11) Sort [codegen id : 3]
+Input [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: [year#10 ASC NULLS FIRST], true, 0
+
+(12) ResultQueryStage
+Output [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: 2
+
+(13) Project
+Output [2]: [stars#3, year(cast(cast(date#8 as timestamp) as date)) AS year#10]
+Input [2]: [stars#3, date#8]
+
+(14) HashAggregate
+Input [2]: [stars#3, year#10]
+Keys [1]: [year#10]
+Functions [2]: [partial_avg(stars#3), partial_count(1)]
+Aggregate Attributes [3]: [sum#25, count#26L, count#27L]
+Results [4]: [year#10, sum#28, count#29L, count#30L]
+
+(15) Exchange
+Input [4]: [year#10, sum#28, count#29L, count#30L]
+Arguments: hashpartitioning(year#10, 200), ENSURE_REQUIREMENTS, [plan_id=17]
+
+(16) HashAggregate
+Input [4]: [year#10, sum#28, count#29L, count#30L]
+Keys [1]: [year#10]
+Functions [2]: [avg(stars#3), count(1)]
+Aggregate Attributes [2]: [avg(stars#3)#24, count(1)#23L]
+Results [3]: [year#10, round(avg(stars#3)#24, 3) AS avg_stars#11, count(1)#23L AS n_reviews#12L]
+
+(17) Exchange
+Input [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: rangepartitioning(year#10 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=20]
+
+(18) Sort
+Input [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: [year#10 ASC NULLS FIRST], true, 0
+
+(19) AdaptiveSparkPlan
+Output [3]: [year#10, avg_stars#11, n_reviews#12L]
+Arguments: isFinalPlan=true
+
+
+>>> schema, epanalipsi 2
+RESULT mode=schema rep=2 seconds=7.85
+>>> schema, epanalipsi 3
+RESULT mode=schema rep=3 seconds=7.59
+>>> parquet, epanalipsi 1
+RESULT mode=parquet rep=1 seconds=5.47
+Row(year=2005, avg_stars=3.9, n_reviews=854)
+Row(year=2006, avg_stars=3.995, n_reviews=3853)
+Row(year=2007, avg_stars=3.864, n_reviews=15363)
+Row(year=2008, avg_stars=3.799, n_reviews=48226)
+Row(year=2009, avg_stars=3.719, n_reviews=74387)
+Row(year=2010, avg_stars=3.721, n_reviews=138587)
+Row(year=2011, avg_stars=3.705, n_reviews=230813)
+Row(year=2012, avg_stars=3.679, n_reviews=286570)
+Row(year=2013, avg_stars=3.684, n_reviews=383950)
+Row(year=2014, avg_stars=3.723, n_reviews=522275)
+Row(year=2015, avg_stars=3.742, n_reviews=688415)
+Row(year=2016, avg_stars=3.766, n_reviews=758882)
+Row(year=2017, avg_stars=3.779, n_reviews=820048)
+Row(year=2018, avg_stars=3.781, n_reviews=906362)
+Row(year=2019, avg_stars=3.767, n_reviews=907284)
+Row(year=2020, avg_stars=3.783, n_reviews=554557)
+Row(year=2021, avg_stars=3.705, n_reviews=618189)
+Row(year=2022, avg_stars=3.705, n_reviews=31665)
+===== explain (parquet) =====
+== Physical Plan ==
+AdaptiveSparkPlan (18)
++- == Final Plan ==
+   ResultQueryStage (12)
+   +- * Sort (11)
+      +- AQEShuffleRead (10), coalesced
+         +- ShuffleQueryStage (9), Statistics(sizeInBytes=576.0 B, rowCount=18)
+            +- Exchange (8)
+               +- * HashAggregate (7)
+                  +- AQEShuffleRead (6), coalesced
+                     +- ShuffleQueryStage (5), Statistics(sizeInBytes=8.0 KiB, rowCount=205)
+                        +- Exchange (4)
+                           +- * HashAggregate (3)
+                              +- * ColumnarToRow (2)
+                                 +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (17)
+   +- Exchange (16)
+      +- HashAggregate (15)
+         +- Exchange (14)
+            +- HashAggregate (13)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [stars#3, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/review]
+ReadSchema: struct<stars:double>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [stars#3, year#9]
+
+(3) HashAggregate [codegen id : 1]
+Input [2]: [stars#3, year#9]
+Keys [1]: [year#9]
+Functions [2]: [partial_avg(stars#3), partial_count(1)]
+Aggregate Attributes [3]: [sum#25, count#26L, count#27L]
+Results [4]: [year#9, sum#28, count#29L, count#30L]
+
+(4) Exchange
+Input [4]: [year#9, sum#28, count#29L, count#30L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=36]
+
+(5) ShuffleQueryStage
+Output [4]: [year#9, sum#28, count#29L, count#30L]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [4]: [year#9, sum#28, count#29L, count#30L]
+Arguments: coalesced
+
+(7) HashAggregate [codegen id : 2]
+Input [4]: [year#9, sum#28, count#29L, count#30L]
+Keys [1]: [year#9]
+Functions [2]: [avg(stars#3), count(1)]
+Aggregate Attributes [2]: [avg(stars#3)#23, count(1)#22L]
+Results [3]: [year#9, round(avg(stars#3)#23, 3) AS avg_stars#10, count(1)#22L AS n_reviews#11L]
+
+(8) Exchange
+Input [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=64]
+
+(9) ShuffleQueryStage
+Output [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: 1
+
+(10) AQEShuffleRead
+Input [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: coalesced
+
+(11) Sort [codegen id : 3]
+Input [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: [year#9 ASC NULLS FIRST], true, 0
+
+(12) ResultQueryStage
+Output [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: 2
+
+(13) HashAggregate
+Input [2]: [stars#3, year#9]
+Keys [1]: [year#9]
+Functions [2]: [partial_avg(stars#3), partial_count(1)]
+Aggregate Attributes [3]: [sum#25, count#26L, count#27L]
+Results [4]: [year#9, sum#28, count#29L, count#30L]
+
+(14) Exchange
+Input [4]: [year#9, sum#28, count#29L, count#30L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=15]
+
+(15) HashAggregate
+Input [4]: [year#9, sum#28, count#29L, count#30L]
+Keys [1]: [year#9]
+Functions [2]: [avg(stars#3), count(1)]
+Aggregate Attributes [2]: [avg(stars#3)#23, count(1)#22L]
+Results [3]: [year#9, round(avg(stars#3)#23, 3) AS avg_stars#10, count(1)#22L AS n_reviews#11L]
+
+(16) Exchange
+Input [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=18]
+
+(17) Sort
+Input [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: [year#9 ASC NULLS FIRST], true, 0
+
+(18) AdaptiveSparkPlan
+Output [3]: [year#9, avg_stars#10, n_reviews#11L]
+Arguments: isFinalPlan=true
+
+
+>>> parquet, epanalipsi 2
+RESULT mode=parquet rep=2 seconds=5.29
+>>> parquet, epanalipsi 3
+RESULT mode=parquet rep=3 seconds=5.33

@@ -1,0 +1,483 @@
+RESULT api=sql rep=1 seconds=9.18
+Row(state='AB', rn=1, category='Patisserie/Cake Shop', n=808, avg_stars=4.42, pct_5=60.6)
+Row(state='AB', rn=2, category='Performing Arts', n=513, avg_stars=4.22, pct_5=48.5)
+Row(state='AB', rn=3, category='Food Trucks', n=1088, avg_stars=4.15, pct_5=49.5)
+Row(state='AZ', rn=1, category='Landmarks & Historical Buildings', n=610, avg_stars=4.56, pct_5=72.1)
+Row(state='AZ', rn=2, category='Bed & Breakfast', n=511, avg_stars=4.54, pct_5=77.9)
+Row(state='AZ', rn=3, category='Serbo Croatian', n=503, avg_stars=4.54, pct_5=71.8)
+Row(state='CA', rn=1, category='Session Photography', n=1184, avg_stars=4.94, pct_5=97.9)
+Row(state='CA', rn=2, category='Event Photography', n=1195, avg_stars=4.94, pct_5=97.9)
+Row(state='CA', rn=3, category='Photographers', n=1487, avg_stars=4.93, pct_5=97.3)
+Row(state='DE', rn=1, category='Middle Eastern', n=522, avg_stars=4.25, pct_5=57.3)
+Row(state='DE', rn=2, category='Vietnamese', n=1025, avg_stars=4.13, pct_5=55.0)
+Row(state='DE', rn=3, category='Southern', n=541, avg_stars=4.12, pct_5=51.8)
+Row(state='FL', rn=1, category='Cheese Shops', n=763, avg_stars=4.61, pct_5=78.4)
+Row(state='FL', rn=2, category='Dog Walkers', n=585, avg_stars=4.6, pct_5=87.4)
+Row(state='FL', rn=3, category='Escape Games', n=1064, avg_stars=4.58, pct_5=79.9)
+Row(state='ID', rn=1, category='Empanadas', n=601, avg_stars=4.74, pct_5=79.5)
+Row(state='ID', rn=2, category='Argentine', n=529, avg_stars=4.73, pct_5=78.4)
+Row(state='ID', rn=3, category='Party & Event Planning', n=612, avg_stars=4.52, pct_5=80.2)
+Row(state='IL', rn=1, category='Bakeries', n=1564, avg_stars=4.06, pct_5=57.6)
+Row(state='IL', rn=2, category='Cafes', n=1192, avg_stars=4.05, pct_5=52.6)
+Row(state='IL', rn=3, category='Desserts', n=1328, avg_stars=4.01, pct_5=52.7)
+Row(state='IN', rn=1, category='Pilates', n=615, avg_stars=4.65, pct_5=80.5)
+Row(state='IN', rn=2, category='Ethiopian', n=847, avg_stars=4.61, pct_5=72.8)
+Row(state='IN', rn=3, category='Jewelry Repair', n=544, avg_stars=4.6, pct_5=83.1)
+Row(state='LA', rn=1, category='Bike tours', n=1315, avg_stars=4.85, pct_5=91.5)
+Row(state='LA', rn=2, category='Rafting/Kayaking', n=570, avg_stars=4.76, pct_5=89.3)
+Row(state='LA', rn=3, category='Cooking Schools', n=826, avg_stars=4.76, pct_5=84.3)
+Row(state='MO', rn=1, category='Botanical Gardens', n=727, avg_stars=4.68, pct_5=76.8)
+Row(state='MO', rn=2, category='Tennis', n=645, avg_stars=4.62, pct_5=73.6)
+Row(state='MO', rn=3, category='Zoos', n=1511, avg_stars=4.62, pct_5=75.9)
+Row(state='NJ', rn=1, category='Botanical Gardens', n=536, avg_stars=4.65, pct_5=76.3)
+Row(state='NJ', rn=2, category='Religious Organizations', n=606, avg_stars=4.48, pct_5=70.3)
+Row(state='NJ', rn=3, category='Food Stands', n=562, avg_stars=4.3, pct_5=62.6)
+Row(state='NV', rn=1, category='Home Window Tinting', n=856, avg_stars=4.7, pct_5=90.7)
+Row(state='NV', rn=2, category='Car Window Tinting', n=662, avg_stars=4.68, pct_5=90.3)
+Row(state='NV', rn=3, category='Keys & Locksmiths', n=875, avg_stars=4.66, pct_5=89.8)
+Row(state='PA', rn=1, category='Sugaring', n=810, avg_stars=4.64, pct_5=84.9)
+Row(state='PA', rn=2, category='Public Markets', n=6169, avg_stars=4.58, pct_5=68.3)
+Row(state='PA', rn=3, category='Jewelry Repair', n=1132, avg_stars=4.56, pct_5=84.6)
+Row(state='TN', rn=1, category='Team Building Activities', n=803, avg_stars=4.77, pct_5=87.5)
+Row(state='TN', rn=2, category='Escape Games', n=605, avg_stars=4.67, pct_5=82.0)
+Row(state='TN', rn=3, category='Bike Rentals', n=699, avg_stars=4.6, pct_5=82.0)
+===== explain =====
+== Physical Plan ==
+AdaptiveSparkPlan (78)
++- == Final Plan ==
+   ResultQueryStage (47)
+   +- * Sort (46)
+      +- AQEShuffleRead (45), coalesced
+         +- ShuffleQueryStage (44), Statistics(sizeInBytes=3.3 KiB, rowCount=42)
+            +- Exchange (43)
+               +- * Project (42)
+                  +- * Filter (41)
+                     +- Window (40)
+                        +- WindowGroupLimit (39)
+                           +- * Sort (38)
+                              +- AQEShuffleRead (37), coalesced
+                                 +- ShuffleQueryStage (36), Statistics(sizeInBytes=11.7 KiB, rowCount=168)
+                                    +- Exchange (35)
+                                       +- WindowGroupLimit (34)
+                                          +- * Sort (33)
+                                             +- * Filter (32)
+                                                +- * HashAggregate (31)
+                                                   +- AQEShuffleRead (30), coalesced
+                                                      +- ShuffleQueryStage (29), Statistics(sizeInBytes=32.1 MiB, rowCount=3.80E+5)
+                                                         +- Exchange (28)
+                                                            +- * HashAggregate (27)
+                                                               +- * Project (26)
+                                                                  +- * BroadcastHashJoin Inner BuildRight (25)
+                                                                     :- * Project (4)
+                                                                     :  +- * Filter (3)
+                                                                     :     +- * ColumnarToRow (2)
+                                                                     :        +- Scan parquet  (1)
+                                                                     +- BroadcastQueryStage (24), Statistics(sizeInBytes=104.0 MiB, rowCount=6.68E+5)
+                                                                        +- BroadcastExchange (23)
+                                                                           +- * Generate (22)
+                                                                              +- * Project (21)
+                                                                                 +- * BroadcastHashJoin Inner BuildRight (20)
+                                                                                    :- * Filter (7)
+                                                                                    :  +- * ColumnarToRow (6)
+                                                                                    :     +- Scan parquet  (5)
+                                                                                    +- BroadcastQueryStage (19), Statistics(sizeInBytes=4.0 MiB, rowCount=14)
+                                                                                       +- BroadcastExchange (18)
+                                                                                          +- * Project (17)
+                                                                                             +- * Filter (16)
+                                                                                                +- * HashAggregate (15)
+                                                                                                   +- AQEShuffleRead (14), coalesced
+                                                                                                      +- ShuffleQueryStage (13), Statistics(sizeInBytes=2.3 KiB, rowCount=72)
+                                                                                                         +- Exchange (12)
+                                                                                                            +- * HashAggregate (11)
+                                                                                                               +- * Filter (10)
+                                                                                                                  +- * ColumnarToRow (9)
+                                                                                                                     +- Scan parquet  (8)
++- == Initial Plan ==
+   Sort (77)
+   +- Exchange (76)
+      +- Project (75)
+         +- Filter (74)
+            +- Window (73)
+               +- WindowGroupLimit (72)
+                  +- Sort (71)
+                     +- Exchange (70)
+                        +- WindowGroupLimit (69)
+                           +- Sort (68)
+                              +- Filter (67)
+                                 +- HashAggregate (66)
+                                    +- Exchange (65)
+                                       +- HashAggregate (64)
+                                          +- Project (63)
+                                             +- BroadcastHashJoin Inner BuildRight (62)
+                                                :- Project (49)
+                                                :  +- Filter (48)
+                                                :     +- Scan parquet  (1)
+                                                +- BroadcastExchange (61)
+                                                   +- Generate (60)
+                                                      +- Project (59)
+                                                         +- BroadcastHashJoin Inner BuildRight (58)
+                                                            :- Filter (50)
+                                                            :  +- Scan parquet  (5)
+                                                            +- BroadcastExchange (57)
+                                                               +- Project (56)
+                                                                  +- Filter (55)
+                                                                     +- HashAggregate (54)
+                                                                        +- Exchange (53)
+                                                                           +- HashAggregate (52)
+                                                                              +- Filter (51)
+                                                                                 +- Scan parquet  (8)
+
+
+(1) Scan parquet 
+Output [3]: [business_id#103, stars#104, year#110]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/review]
+PushedFilters: [IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,stars:double>
+
+(2) ColumnarToRow [codegen id : 4]
+Input [3]: [business_id#103, stars#104, year#110]
+
+(3) Filter [codegen id : 4]
+Input [3]: [business_id#103, stars#104, year#110]
+Condition : isnotnull(business_id#103)
+
+(4) Project [codegen id : 4]
+Output [2]: [business_id#103, stars#104]
+Input [3]: [business_id#103, stars#104, year#110]
+
+(5) Scan parquet 
+Output [3]: [business_id#111, state#115, categories#123]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/business]
+PushedFilters: [IsNotNull(state), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,categories:string>
+
+(6) ColumnarToRow [codegen id : 3]
+Input [3]: [business_id#111, state#115, categories#123]
+
+(7) Filter [codegen id : 3]
+Input [3]: [business_id#111, state#115, categories#123]
+Condition : (isnotnull(state#115) AND isnotnull(business_id#111))
+
+(8) Scan parquet 
+Output [1]: [state#129]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/business]
+PushedFilters: [IsNotNull(state)]
+ReadSchema: struct<state:string>
+
+(9) ColumnarToRow [codegen id : 1]
+Input [1]: [state#129]
+
+(10) Filter [codegen id : 1]
+Input [1]: [state#129]
+Condition : isnotnull(state#129)
+
+(11) HashAggregate [codegen id : 1]
+Input [1]: [state#129]
+Keys [1]: [state#129]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#154L]
+Results [2]: [state#129, count#155L]
+
+(12) Exchange
+Input [2]: [state#129, count#155L]
+Arguments: hashpartitioning(state#129, 200), ENSURE_REQUIREMENTS, [plan_id=216]
+
+(13) ShuffleQueryStage
+Output [2]: [state#129, count#155L]
+Arguments: 0
+
+(14) AQEShuffleRead
+Input [2]: [state#129, count#155L]
+Arguments: coalesced
+
+(15) HashAggregate [codegen id : 2]
+Input [2]: [state#129, count#155L]
+Keys [1]: [state#129]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#45L]
+Results [2]: [state#129, count(1)#45L AS count(1)#139L]
+
+(16) Filter [codegen id : 2]
+Input [2]: [state#129, count(1)#139L]
+Condition : (count(1)#139L >= 1000)
+
+(17) Project [codegen id : 2]
+Output [1]: [state#129]
+Input [2]: [state#129, count(1)#139L]
+
+(18) BroadcastExchange
+Input [1]: [state#129]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=406]
+
+(19) BroadcastQueryStage
+Output [1]: [state#129]
+Arguments: 1
+
+(20) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [state#115]
+Right keys [1]: [state#129]
+Join type: Inner
+Join condition: None
+
+(21) Project [codegen id : 3]
+Output [3]: [business_id#111, state#115, categories#123]
+Input [4]: [business_id#111, state#115, categories#123, state#129]
+
+(22) Generate [codegen id : 3]
+Input [3]: [business_id#111, state#115, categories#123]
+Arguments: explode(split(categories#123, , , -1)), [business_id#111, state#115], false, [category#140]
+
+(23) BroadcastExchange
+Input [3]: [business_id#111, state#115, category#140]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=579]
+
+(24) BroadcastQueryStage
+Output [3]: [business_id#111, state#115, category#140]
+Arguments: 2
+
+(25) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [business_id#103]
+Right keys [1]: [business_id#111]
+Join type: Inner
+Join condition: None
+
+(26) Project [codegen id : 4]
+Output [3]: [stars#104, state#115, category#140]
+Input [5]: [business_id#103, stars#104, business_id#111, state#115, category#140]
+
+(27) HashAggregate [codegen id : 4]
+Input [3]: [stars#104, state#115, category#140]
+Keys [2]: [state#115, category#140]
+Functions [3]: [partial_count(1), partial_avg(stars#104), partial_avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)]
+Aggregate Attributes [5]: [count#144L, sum#145, count#146L, sum#147, count#148L]
+Results [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+
+(28) Exchange
+Input [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+Arguments: hashpartitioning(state#115, category#140, 200), ENSURE_REQUIREMENTS, [plan_id=709]
+
+(29) ShuffleQueryStage
+Output [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+Arguments: 3
+
+(30) AQEShuffleRead
+Input [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+Arguments: coalesced
+
+(31) HashAggregate [codegen id : 5]
+Input [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+Keys [2]: [state#115, category#140]
+Functions [3]: [count(1), avg(stars#104), avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)]
+Aggregate Attributes [3]: [count(1)#46L, avg(stars#104)#51, avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)#52]
+Results [5]: [state#115, category#140, count(1)#46L AS n#141L, avg(stars#104)#51 AS avg_stars#142, avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)#52 AS pct_5#143]
+
+(32) Filter [codegen id : 5]
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Condition : (n#141L >= 500)
+
+(33) Sort [codegen id : 5]
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115 ASC NULLS FIRST, avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], false, 0
+
+(34) WindowGroupLimit
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115], [avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], row_number(), 3, Partial
+
+(35) Exchange
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: hashpartitioning(state#115, 200), ENSURE_REQUIREMENTS, [plan_id=806]
+
+(36) ShuffleQueryStage
+Output [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: 4
+
+(37) AQEShuffleRead
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: coalesced
+
+(38) Sort [codegen id : 6]
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115 ASC NULLS FIRST, avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], false, 0
+
+(39) WindowGroupLimit
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115], [avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], row_number(), 3, Final
+
+(40) Window
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [row_number() windowspecdefinition(state#115, avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#24], [state#115], [avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST]
+
+(41) Filter [codegen id : 7]
+Input [6]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143, rn#24]
+Condition : (rn#24 <= 3)
+
+(42) Project [codegen id : 7]
+Output [6]: [state#115, rn#24, category#140, n#141L, round(avg_stars#142, 2) AS avg_stars#25, round(pct_5#143, 1) AS pct_5#26]
+Input [6]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143, rn#24]
+
+(43) Exchange
+Input [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: rangepartitioning(state#115 ASC NULLS FIRST, rn#24 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=871]
+
+(44) ShuffleQueryStage
+Output [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: 5
+
+(45) AQEShuffleRead
+Input [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: coalesced
+
+(46) Sort [codegen id : 8]
+Input [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: [state#115 ASC NULLS FIRST, rn#24 ASC NULLS FIRST], true, 0
+
+(47) ResultQueryStage
+Output [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: 6
+
+(48) Filter
+Input [3]: [business_id#103, stars#104, year#110]
+Condition : isnotnull(business_id#103)
+
+(49) Project
+Output [2]: [business_id#103, stars#104]
+Input [3]: [business_id#103, stars#104, year#110]
+
+(50) Filter
+Input [3]: [business_id#111, state#115, categories#123]
+Condition : (isnotnull(state#115) AND isnotnull(business_id#111))
+
+(51) Filter
+Input [1]: [state#129]
+Condition : isnotnull(state#129)
+
+(52) HashAggregate
+Input [1]: [state#129]
+Keys [1]: [state#129]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#154L]
+Results [2]: [state#129, count#155L]
+
+(53) Exchange
+Input [2]: [state#129, count#155L]
+Arguments: hashpartitioning(state#129, 200), ENSURE_REQUIREMENTS, [plan_id=117]
+
+(54) HashAggregate
+Input [2]: [state#129, count#155L]
+Keys [1]: [state#129]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#45L]
+Results [2]: [state#129, count(1)#45L AS count(1)#139L]
+
+(55) Filter
+Input [2]: [state#129, count(1)#139L]
+Condition : (count(1)#139L >= 1000)
+
+(56) Project
+Output [1]: [state#129]
+Input [2]: [state#129, count(1)#139L]
+
+(57) BroadcastExchange
+Input [1]: [state#129]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=122]
+
+(58) BroadcastHashJoin
+Left keys [1]: [state#115]
+Right keys [1]: [state#129]
+Join type: Inner
+Join condition: None
+
+(59) Project
+Output [3]: [business_id#111, state#115, categories#123]
+Input [4]: [business_id#111, state#115, categories#123, state#129]
+
+(60) Generate
+Input [3]: [business_id#111, state#115, categories#123]
+Arguments: explode(split(categories#123, , , -1)), [business_id#111, state#115], false, [category#140]
+
+(61) BroadcastExchange
+Input [3]: [business_id#111, state#115, category#140]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=127]
+
+(62) BroadcastHashJoin
+Left keys [1]: [business_id#103]
+Right keys [1]: [business_id#111]
+Join type: Inner
+Join condition: None
+
+(63) Project
+Output [3]: [stars#104, state#115, category#140]
+Input [5]: [business_id#103, stars#104, business_id#111, state#115, category#140]
+
+(64) HashAggregate
+Input [3]: [stars#104, state#115, category#140]
+Keys [2]: [state#115, category#140]
+Functions [3]: [partial_count(1), partial_avg(stars#104), partial_avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)]
+Aggregate Attributes [5]: [count#144L, sum#145, count#146L, sum#147, count#148L]
+Results [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+
+(65) Exchange
+Input [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+Arguments: hashpartitioning(state#115, category#140, 200), ENSURE_REQUIREMENTS, [plan_id=132]
+
+(66) HashAggregate
+Input [7]: [state#115, category#140, count#149L, sum#150, count#151L, sum#152, count#153L]
+Keys [2]: [state#115, category#140]
+Functions [3]: [count(1), avg(stars#104), avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)]
+Aggregate Attributes [3]: [count(1)#46L, avg(stars#104)#51, avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)#52]
+Results [5]: [state#115, category#140, count(1)#46L AS n#141L, avg(stars#104)#51 AS avg_stars#142, avg(CASE WHEN (stars#104 = 5.0) THEN 100 ELSE 0 END)#52 AS pct_5#143]
+
+(67) Filter
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Condition : (n#141L >= 500)
+
+(68) Sort
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115 ASC NULLS FIRST, avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], false, 0
+
+(69) WindowGroupLimit
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115], [avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], row_number(), 3, Partial
+
+(70) Exchange
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: hashpartitioning(state#115, 200), ENSURE_REQUIREMENTS, [plan_id=139]
+
+(71) Sort
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115 ASC NULLS FIRST, avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], false, 0
+
+(72) WindowGroupLimit
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [state#115], [avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST], row_number(), 3, Final
+
+(73) Window
+Input [5]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143]
+Arguments: [row_number() windowspecdefinition(state#115, avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#24], [state#115], [avg_stars#142 DESC NULLS LAST, n#141L DESC NULLS LAST, category#140 ASC NULLS FIRST]
+
+(74) Filter
+Input [6]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143, rn#24]
+Condition : (rn#24 <= 3)
+
+(75) Project
+Output [6]: [state#115, rn#24, category#140, n#141L, round(avg_stars#142, 2) AS avg_stars#25, round(pct_5#143, 1) AS pct_5#26]
+Input [6]: [state#115, category#140, n#141L, avg_stars#142, pct_5#143, rn#24]
+
+(76) Exchange
+Input [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: rangepartitioning(state#115 ASC NULLS FIRST, rn#24 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=146]
+
+(77) Sort
+Input [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: [state#115 ASC NULLS FIRST, rn#24 ASC NULLS FIRST], true, 0
+
+(78) AdaptiveSparkPlan
+Output [6]: [state#115, rn#24, category#140, n#141L, avg_stars#25, pct_5#26]
+Arguments: isFinalPlan=true
+
+
+RESULT api=sql rep=2 seconds=9.22
+RESULT api=sql rep=3 seconds=9.03

@@ -1,0 +1,6 @@
+raw/
+parquet/
+logs/
+.vscode/
+__pycache__/
+spark-lab.ipynb

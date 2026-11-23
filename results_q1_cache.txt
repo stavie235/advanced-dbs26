@@ -1,0 +1,471 @@
+>>> nocache, epanalipsi 1
+RESULT mode=nocache rep=1 a=6.77 b=4.39 total=11.16
+===== (a) =====
+Row(category='Very long', n=83489, avg_stars=2.848, avg_useful=5.094)
+Row(category='Long', n=611265, avg_stars=3.354, avg_useful=3.374)
+Row(category='Medium', n=1069445, avg_stars=3.644, avg_useful=2.163)
+Row(category='Short', n=412217, avg_stars=3.863, avg_useful=1.644)
+===== (b) =====
+Row(year=2015, category='Long', n=96338, pct=28.99)
+Row(year=2015, category='Medium', n=158736, pct=47.77)
+Row(year=2015, category='Short', n=62461, pct=18.8)
+Row(year=2015, category='Very long', n=14739, pct=4.44)
+Row(year=2016, category='Long', n=97621, pct=28.72)
+Row(year=2016, category='Medium', n=164958, pct=48.53)
+Row(year=2016, category='Short', n=62808, pct=18.48)
+Row(year=2016, category='Very long', n=14515, pct=4.27)
+Row(year=2017, category='Long', n=97304, pct=28.83)
+Row(year=2017, category='Medium', n=163927, pct=48.57)
+Row(year=2017, category='Short', n=62611, pct=18.55)
+Row(year=2017, category='Very long', n=13640, pct=4.04)
+Row(year=2018, category='Long', n=104085, pct=28.57)
+Row(year=2018, category='Medium', n=179314, pct=49.22)
+Row(year=2018, category='Short', n=67113, pct=18.42)
+Row(year=2018, category='Very long', n=13811, pct=3.79)
+Row(year=2019, category='Long', n=100363, pct=28.09)
+Row(year=2019, category='Medium', n=177833, pct=49.77)
+Row(year=2019, category='Short', n=66427, pct=18.59)
+Row(year=2019, category='Very long', n=12656, pct=3.54)
+Row(year=2020, category='Long', n=58965, pct=26.25)
+Row(year=2020, category='Medium', n=113991, pct=50.75)
+Row(year=2020, category='Short', n=44589, pct=19.85)
+Row(year=2020, category='Very long', n=7053, pct=3.14)
+Row(year=2021, category='Long', n=56589, pct=25.66)
+Row(year=2021, category='Medium', n=110686, pct=50.18)
+Row(year=2021, category='Short', n=46208, pct=20.95)
+Row(year=2021, category='Very long', n=7075, pct=3.21)
+===== explain (b) =====
+== Physical Plan ==
+AdaptiveSparkPlan (34)
++- == Final Plan ==
+   ResultQueryStage (21)
+   +- * Sort (20)
+      +- AQEShuffleRead (19), coalesced
+         +- ShuffleQueryStage (18), Statistics(sizeInBytes=1400.0 B, rowCount=28)
+            +- Exchange (17)
+               +- * Project (16)
+                  +- Window (15)
+                     +- * Sort (14)
+                        +- AQEShuffleRead (13), coalesced
+                           +- ShuffleQueryStage (12), Statistics(sizeInBytes=1176.0 B, rowCount=28)
+                              +- Exchange (11)
+                                 +- * HashAggregate (10)
+                                    +- AQEShuffleRead (9), coalesced
+                                       +- ShuffleQueryStage (8), Statistics(sizeInBytes=16.4 KiB, rowCount=399)
+                                          +- Exchange (7)
+                                             +- * HashAggregate (6)
+                                                +- * Project (5)
+                                                   +- * Project (4)
+                                                      +- * Filter (3)
+                                                         +- * ColumnarToRow (2)
+                                                            +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (33)
+   +- Exchange (32)
+      +- Project (31)
+         +- Window (30)
+            +- Sort (29)
+               +- Exchange (28)
+                  +- HashAggregate (27)
+                     +- Exchange (26)
+                        +- HashAggregate (25)
+                           +- Project (24)
+                              +- Project (23)
+                                 +- Filter (22)
+                                    +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/review]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<useful:int,text:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [useful#4, text#7, year#9]
+
+(3) Filter [codegen id : 1]
+Input [3]: [useful#4, text#7, year#9]
+Condition : (isnotnull(useful#4) AND (useful#4 >= 1))
+
+(4) Project [codegen id : 1]
+Output [2]: [year#9, length(text#7) AS len#11]
+Input [3]: [useful#4, text#7, year#9]
+
+(5) Project [codegen id : 1]
+Output [2]: [year#9, CASE WHEN (len#11 < 250) THEN Short WHEN (len#11 < 750) THEN Medium WHEN (len#11 < 2000) THEN Long ELSE Very long END AS category#12]
+Input [2]: [year#9, len#11]
+
+(6) HashAggregate [codegen id : 1]
+Input [2]: [year#9, category#12]
+Keys [2]: [year#9, category#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#58L]
+Results [3]: [year#9, category#12, count#59L]
+
+(7) Exchange
+Input [3]: [year#9, category#12, count#59L]
+Arguments: hashpartitioning(year#9, category#12, 200), ENSURE_REQUIREMENTS, [plan_id=187]
+
+(8) ShuffleQueryStage
+Output [3]: [year#9, category#12, count#59L]
+Arguments: 0
+
+(9) AQEShuffleRead
+Input [3]: [year#9, category#12, count#59L]
+Arguments: coalesced
+
+(10) HashAggregate [codegen id : 2]
+Input [3]: [year#9, category#12, count#59L]
+Keys [2]: [year#9, category#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#28L]
+Results [3]: [year#9, category#12, count(1)#28L AS n#23L]
+
+(11) Exchange
+Input [3]: [year#9, category#12, n#23L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=244]
+
+(12) ShuffleQueryStage
+Output [3]: [year#9, category#12, n#23L]
+Arguments: 1
+
+(13) AQEShuffleRead
+Input [3]: [year#9, category#12, n#23L]
+Arguments: coalesced
+
+(14) Sort [codegen id : 3]
+Input [3]: [year#9, category#12, n#23L]
+Arguments: [year#9 ASC NULLS FIRST], false, 0
+
+(15) Window
+Input [3]: [year#9, category#12, n#23L]
+Arguments: [sum(n#23L) windowspecdefinition(year#9, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#31L], [year#9]
+
+(16) Project [codegen id : 4]
+Output [4]: [year#9, category#12, n#23L, round((cast((n#23L * 100) as double) / cast(_we0#31L as double)), 2) AS pct#29]
+Input [4]: [year#9, category#12, n#23L, _we0#31L]
+
+(17) Exchange
+Input [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=294]
+
+(18) ShuffleQueryStage
+Output [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: 2
+
+(19) AQEShuffleRead
+Input [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: coalesced
+
+(20) Sort [codegen id : 5]
+Input [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: [year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST], true, 0
+
+(21) ResultQueryStage
+Output [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: 3
+
+(22) Filter
+Input [3]: [useful#4, text#7, year#9]
+Condition : (isnotnull(useful#4) AND (useful#4 >= 1))
+
+(23) Project
+Output [2]: [year#9, length(text#7) AS len#11]
+Input [3]: [useful#4, text#7, year#9]
+
+(24) Project
+Output [2]: [year#9, CASE WHEN (len#11 < 250) THEN Short WHEN (len#11 < 750) THEN Medium WHEN (len#11 < 2000) THEN Long ELSE Very long END AS category#12]
+Input [2]: [year#9, len#11]
+
+(25) HashAggregate
+Input [2]: [year#9, category#12]
+Keys [2]: [year#9, category#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#58L]
+Results [3]: [year#9, category#12, count#59L]
+
+(26) Exchange
+Input [3]: [year#9, category#12, count#59L]
+Arguments: hashpartitioning(year#9, category#12, 200), ENSURE_REQUIREMENTS, [plan_id=141]
+
+(27) HashAggregate
+Input [3]: [year#9, category#12, count#59L]
+Keys [2]: [year#9, category#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#28L]
+Results [3]: [year#9, category#12, count(1)#28L AS n#23L]
+
+(28) Exchange
+Input [3]: [year#9, category#12, n#23L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=144]
+
+(29) Sort
+Input [3]: [year#9, category#12, n#23L]
+Arguments: [year#9 ASC NULLS FIRST], false, 0
+
+(30) Window
+Input [3]: [year#9, category#12, n#23L]
+Arguments: [sum(n#23L) windowspecdefinition(year#9, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#31L], [year#9]
+
+(31) Project
+Output [4]: [year#9, category#12, n#23L, round((cast((n#23L * 100) as double) / cast(_we0#31L as double)), 2) AS pct#29]
+Input [4]: [year#9, category#12, n#23L, _we0#31L]
+
+(32) Exchange
+Input [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=149]
+
+(33) Sort
+Input [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: [year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST], true, 0
+
+(34) AdaptiveSparkPlan
+Output [4]: [year#9, category#12, n#23L, pct#29]
+Arguments: isFinalPlan=true
+
+
+>>> nocache, epanalipsi 2
+RESULT mode=nocache rep=2 a=7.08 b=4.60 total=11.67
+>>> nocache, epanalipsi 3
+RESULT mode=nocache rep=3 a=6.94 b=4.83 total=11.77
+>>> cache, epanalipsi 1
+RESULT mode=cache rep=1 a=7.35 b=1.36 total=8.70
+===== (a) =====
+Row(category='Very long', n=83489, avg_stars=2.848, avg_useful=5.094)
+Row(category='Long', n=611265, avg_stars=3.354, avg_useful=3.374)
+Row(category='Medium', n=1069445, avg_stars=3.644, avg_useful=2.163)
+Row(category='Short', n=412217, avg_stars=3.863, avg_useful=1.644)
+===== (b) =====
+Row(year=2015, category='Long', n=96338, pct=28.99)
+Row(year=2015, category='Medium', n=158736, pct=47.77)
+Row(year=2015, category='Short', n=62461, pct=18.8)
+Row(year=2015, category='Very long', n=14739, pct=4.44)
+Row(year=2016, category='Long', n=97621, pct=28.72)
+Row(year=2016, category='Medium', n=164958, pct=48.53)
+Row(year=2016, category='Short', n=62808, pct=18.48)
+Row(year=2016, category='Very long', n=14515, pct=4.27)
+Row(year=2017, category='Long', n=97304, pct=28.83)
+Row(year=2017, category='Medium', n=163927, pct=48.57)
+Row(year=2017, category='Short', n=62611, pct=18.55)
+Row(year=2017, category='Very long', n=13640, pct=4.04)
+Row(year=2018, category='Long', n=104085, pct=28.57)
+Row(year=2018, category='Medium', n=179314, pct=49.22)
+Row(year=2018, category='Short', n=67113, pct=18.42)
+Row(year=2018, category='Very long', n=13811, pct=3.79)
+Row(year=2019, category='Long', n=100363, pct=28.09)
+Row(year=2019, category='Medium', n=177833, pct=49.77)
+Row(year=2019, category='Short', n=66427, pct=18.59)
+Row(year=2019, category='Very long', n=12656, pct=3.54)
+Row(year=2020, category='Long', n=58965, pct=26.25)
+Row(year=2020, category='Medium', n=113991, pct=50.75)
+Row(year=2020, category='Short', n=44589, pct=19.85)
+Row(year=2020, category='Very long', n=7053, pct=3.14)
+Row(year=2021, category='Long', n=56589, pct=25.66)
+Row(year=2021, category='Medium', n=110686, pct=50.18)
+Row(year=2021, category='Short', n=46208, pct=20.95)
+Row(year=2021, category='Very long', n=7075, pct=3.21)
+===== explain (b) =====
+== Physical Plan ==
+AdaptiveSparkPlan (34)
++- == Final Plan ==
+   ResultQueryStage (24)
+   +- * Sort (23)
+      +- AQEShuffleRead (22), coalesced
+         +- ShuffleQueryStage (21), Statistics(sizeInBytes=1400.0 B, rowCount=28)
+            +- Exchange (20)
+               +- * Project (19)
+                  +- Window (18)
+                     +- * Sort (17)
+                        +- AQEShuffleRead (16), coalesced
+                           +- ShuffleQueryStage (15), Statistics(sizeInBytes=1176.0 B, rowCount=28)
+                              +- Exchange (14)
+                                 +- * HashAggregate (13)
+                                    +- AQEShuffleRead (12), coalesced
+                                       +- ShuffleQueryStage (11), Statistics(sizeInBytes=16.4 KiB, rowCount=399)
+                                          +- Exchange (10)
+                                             +- * HashAggregate (9)
+                                                +- TableCacheQueryStage (8), Statistics(sizeInBytes=52.6 MiB, rowCount=2.18E+6)
+                                                   +- InMemoryTableScan (1)
+                                                         +- InMemoryRelation (2)
+                                                               +- * Project (7)
+                                                                  +- * Project (6)
+                                                                     +- * Filter (5)
+                                                                        +- * ColumnarToRow (4)
+                                                                           +- Scan parquet  (3)
++- == Initial Plan ==
+   Sort (33)
+   +- Exchange (32)
+      +- Project (31)
+         +- Window (30)
+            +- Sort (29)
+               +- Exchange (28)
+                  +- HashAggregate (27)
+                     +- Exchange (26)
+                        +- HashAggregate (25)
+                           +- InMemoryTableScan (1)
+                                 +- InMemoryRelation (2)
+                                       +- * Project (7)
+                                          +- * Project (6)
+                                             +- * Filter (5)
+                                                +- * ColumnarToRow (4)
+                                                   +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [2]: [year#9, category#12]
+Arguments: [year#9, category#12]
+
+(2) InMemoryRelation
+Arguments: [year#9, stars#3, useful#4, category#12], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/review]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : (isnotnull(useful#4) AND (useful#4 >= 1))
+
+(6) Project [codegen id : 1]
+Output [4]: [stars#3, useful#4, year#9, length(text#7) AS len#11]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(7) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (len#11 < 250) THEN Short WHEN (len#11 < 750) THEN Medium WHEN (len#11 < 2000) THEN Long ELSE Very long END AS category#12]
+Input [4]: [stars#3, useful#4, year#9, len#11]
+
+(8) TableCacheQueryStage
+Output [2]: [year#9, category#12]
+Arguments: 0
+
+(9) HashAggregate [codegen id : 1]
+Input [2]: [year#9, category#12]
+Keys [2]: [year#9, category#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#242L]
+Results [3]: [year#9, category#12, count#243L]
+
+(10) Exchange
+Input [3]: [year#9, category#12, count#243L]
+Arguments: hashpartitioning(year#9, category#12, 200), ENSURE_REQUIREMENTS, [plan_id=231]
+
+(11) ShuffleQueryStage
+Output [3]: [year#9, category#12, count#243L]
+Arguments: 1
+
+(12) AQEShuffleRead
+Input [3]: [year#9, category#12, count#243L]
+Arguments: coalesced
+
+(13) HashAggregate [codegen id : 2]
+Input [3]: [year#9, category#12, count#243L]
+Keys [2]: [year#9, category#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#48L]
+Results [3]: [year#9, category#12, count(1)#48L AS n#43L]
+
+(14) Exchange
+Input [3]: [year#9, category#12, n#43L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=280]
+
+(15) ShuffleQueryStage
+Output [3]: [year#9, category#12, n#43L]
+Arguments: 2
+
+(16) AQEShuffleRead
+Input [3]: [year#9, category#12, n#43L]
+Arguments: coalesced
+
+(17) Sort [codegen id : 3]
+Input [3]: [year#9, category#12, n#43L]
+Arguments: [year#9 ASC NULLS FIRST], false, 0
+
+(18) Window
+Input [3]: [year#9, category#12, n#43L]
+Arguments: [sum(n#43L) windowspecdefinition(year#9, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#51L], [year#9]
+
+(19) Project [codegen id : 4]
+Output [4]: [year#9, category#12, n#43L, round((cast((n#43L * 100) as double) / cast(_we0#51L as double)), 2) AS pct#49]
+Input [4]: [year#9, category#12, n#43L, _we0#51L]
+
+(20) Exchange
+Input [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=330]
+
+(21) ShuffleQueryStage
+Output [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: 3
+
+(22) AQEShuffleRead
+Input [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: coalesced
+
+(23) Sort [codegen id : 5]
+Input [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: [year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST], true, 0
+
+(24) ResultQueryStage
+Output [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: 4
+
+(25) HashAggregate
+Input [2]: [year#9, category#12]
+Keys [2]: [year#9, category#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#242L]
+Results [3]: [year#9, category#12, count#243L]
+
+(26) Exchange
+Input [3]: [year#9, category#12, count#243L]
+Arguments: hashpartitioning(year#9, category#12, 200), ENSURE_REQUIREMENTS, [plan_id=150]
+
+(27) HashAggregate
+Input [3]: [year#9, category#12, count#243L]
+Keys [2]: [year#9, category#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#48L]
+Results [3]: [year#9, category#12, count(1)#48L AS n#43L]
+
+(28) Exchange
+Input [3]: [year#9, category#12, n#43L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=153]
+
+(29) Sort
+Input [3]: [year#9, category#12, n#43L]
+Arguments: [year#9 ASC NULLS FIRST], false, 0
+
+(30) Window
+Input [3]: [year#9, category#12, n#43L]
+Arguments: [sum(n#43L) windowspecdefinition(year#9, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#51L], [year#9]
+
+(31) Project
+Output [4]: [year#9, category#12, n#43L, round((cast((n#43L * 100) as double) / cast(_we0#51L as double)), 2) AS pct#49]
+Input [4]: [year#9, category#12, n#43L, _we0#51L]
+
+(32) Exchange
+Input [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=158]
+
+(33) Sort
+Input [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: [year#9 ASC NULLS FIRST, category#12 ASC NULLS FIRST], true, 0
+
+(34) AdaptiveSparkPlan
+Output [4]: [year#9, category#12, n#43L, pct#49]
+Arguments: isFinalPlan=true
+
+
+>>> cache, epanalipsi 2
+RESULT mode=cache rep=2 a=7.05 b=1.48 total=8.52
+>>> cache, epanalipsi 3
+RESULT mode=cache rep=3 a=6.67 b=1.60 total=8.27

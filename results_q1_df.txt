@@ -1,0 +1,75 @@
++---------+-------+---------+----------+
+| category|      n|avg_stars|avg_useful|
++---------+-------+---------+----------+
+|Very long|  83489|    2.848|     5.094|
+|     Long| 611265|    3.354|     3.374|
+|   Medium|1069445|    3.644|     2.163|
+|    Short| 412217|    3.863|     1.644|
++---------+-------+---------+----------+
+
++----+---------+------+-----+
+|year| category|     n|  pct|
++----+---------+------+-----+
+|2015|     Long| 96338|28.99|
+|2015|   Medium|158736|47.77|
+|2015|    Short| 62461| 18.8|
+|2015|Very long| 14739| 4.44|
+|2016|     Long| 97621|28.72|
+|2016|   Medium|164958|48.53|
+|2016|    Short| 62808|18.48|
+|2016|Very long| 14515| 4.27|
+|2017|     Long| 97304|28.83|
+|2017|   Medium|163927|48.57|
+|2017|    Short| 62611|18.55|
+|2017|Very long| 13640| 4.04|
+|2018|     Long|104085|28.57|
+|2018|   Medium|179314|49.22|
+|2018|    Short| 67113|18.42|
+|2018|Very long| 13811| 3.79|
+|2019|     Long|100363|28.09|
+|2019|   Medium|177833|49.77|
+|2019|    Short| 66427|18.59|
+|2019|Very long| 12656| 3.54|
+|2020|     Long| 58965|26.25|
+|2020|   Medium|113991|50.75|
+|2020|    Short| 44589|19.85|
+|2020|Very long|  7053| 3.14|
+|2021|     Long| 56589|25.66|
+|2021|   Medium|110686|50.18|
+|2021|    Short| 46208|20.95|
+|2021|Very long|  7075| 3.21|
++----+---------+------+-----+
+
+===== explain base =====
+== Physical Plan ==
+* Project (5)
++- * Project (4)
+   +- * Filter (3)
+      +- * ColumnarToRow (2)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/review]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(3) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : (isnotnull(useful#4) AND (useful#4 >= 1))
+
+(4) Project [codegen id : 1]
+Output [4]: [stars#3, useful#4, year#9, length(text#7) AS len#11]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (len#11 < 250) THEN Short WHEN (len#11 < 750) THEN Medium WHEN (len#11 < 2000) THEN Long ELSE Very long END AS category#12]
+Input [4]: [stars#3, useful#4, year#9, len#11]
+
+
