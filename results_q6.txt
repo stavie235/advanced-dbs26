@@ -1,0 +1,1161 @@
+>>> q6, epanalipsi 1
+RESULT rep=1 a_nearest=5.49 a_limit_pizza=1.80 b_nearest=3.52 no_vector=1.66 no_vector_list=1.96
+===== a_nearest =====
+Row(word='coffee', rank=1, neighbor='tea', similarity=0.7732999920845032)
+Row(word='coffee', rank=2, neighbor='drinks', similarity=0.7287999987602234)
+Row(word='coffee', rank=3, neighbor='beer', similarity=0.7253000140190125)
+Row(word='coffee', rank=4, neighbor='cocoa', similarity=0.7027000188827515)
+Row(word='coffee', rank=5, neighbor='wine', similarity=0.7002999782562256)
+Row(word='coffee', rank=6, neighbor='drink', similarity=0.6991000175476074)
+Row(word='coffee', rank=7, neighbor='corn', similarity=0.6825000047683716)
+Row(word='coffee', rank=8, neighbor='sugar', similarity=0.6775000095367432)
+Row(word='coffee', rank=9, neighbor='bread', similarity=0.6728000044822693)
+Row(word='coffee', rank=10, neighbor='fruit', similarity=0.6671000123023987)
+Row(word='museum', rank=1, neighbor='art', similarity=0.7915999889373779)
+Row(word='museum', rank=2, neighbor='gallery', similarity=0.7616999745368958)
+Row(word='museum', rank=3, neighbor='exhibit', similarity=0.746399998664856)
+Row(word='museum', rank=4, neighbor='library', similarity=0.733299970626831)
+Row(word='museum', rank=5, neighbor='museums', similarity=0.7282000184059143)
+Row(word='museum', rank=6, neighbor='exhibition', similarity=0.7254999876022339)
+Row(word='museum', rank=7, neighbor='smithsonian', similarity=0.6952000260353088)
+Row(word='museum', rank=8, neighbor='sculpture', similarity=0.6927000284194946)
+Row(word='museum', rank=9, neighbor='exhibits', similarity=0.6876000165939331)
+Row(word='museum', rank=10, neighbor='collection', similarity=0.6820999979972839)
+Row(word='pizza', rank=1, neighbor='sandwich', similarity=0.7487999796867371)
+Row(word='pizza', rank=2, neighbor='sandwiches', similarity=0.7221999764442444)
+Row(word='pizza', rank=3, neighbor='bread', similarity=0.7006999850273132)
+Row(word='pizza', rank=4, neighbor='pizzas', similarity=0.7005000114440918)
+Row(word='pizza', rank=5, neighbor='burger', similarity=0.6977999806404114)
+Row(word='pizza', rank=6, neighbor='snack', similarity=0.6840000152587891)
+Row(word='pizza', rank=7, neighbor='taco', similarity=0.6787999868392944)
+Row(word='pizza', rank=8, neighbor='pie', similarity=0.6776999831199646)
+Row(word='pizza', rank=9, neighbor='chicken', similarity=0.671500027179718)
+Row(word='pizza', rank=10, neighbor='burgers', similarity=0.6690000295639038)
+Row(word='sushi', rank=1, neighbor='sashimi', similarity=0.7530999779701233)
+Row(word='sushi', rank=2, neighbor='seafood', similarity=0.6692000031471252)
+Row(word='sushi', rank=3, neighbor='gourmet', similarity=0.6660000085830688)
+Row(word='sushi', rank=4, neighbor='fried', similarity=0.6218000054359436)
+Row(word='sushi', rank=5, neighbor='restaurant', similarity=0.6169999837875366)
+Row(word='sushi', rank=6, neighbor='cuisine', similarity=0.609000027179718)
+Row(word='sushi', rank=7, neighbor='sandwiches', similarity=0.6085000038146973)
+Row(word='sushi', rank=8, neighbor='lobster', similarity=0.6040999889373779)
+Row(word='sushi', rank=9, neighbor='delicacies', similarity=0.6037999987602234)
+Row(word='sushi', rank=10, neighbor='sandwich', similarity=0.6033999919891357)
+Row(word='vegan', rank=1, neighbor='vegetarian', similarity=0.8162999749183655)
+Row(word='vegan', rank=2, neighbor='vegetarians', similarity=0.5978999733924866)
+Row(word='vegan', rank=3, neighbor='healthful', similarity=0.5792999863624573)
+Row(word='vegan', rank=4, neighbor='gourmet', similarity=0.5623000264167786)
+Row(word='vegan', rank=5, neighbor='gluten-free', similarity=0.5587999820709229)
+Row(word='vegan', rank=6, neighbor='foodie', similarity=0.5447999835014343)
+Row(word='vegan', rank=7, neighbor='macrobiotic', similarity=0.5338000059127808)
+Row(word='vegan', rank=8, neighbor='halal', similarity=0.5196999907493591)
+Row(word='vegan', rank=9, neighbor='bayit', similarity=0.5182999968528748)
+Row(word='vegan', rank=10, neighbor='plant-based', similarity=0.5163000226020813)
+===== a_limit_pizza =====
+Row(neighbor='sandwich', similarity=0.7487999796867371)
+Row(neighbor='sandwiches', similarity=0.7221999764442444)
+Row(neighbor='bread', similarity=0.7006999850273132)
+Row(neighbor='pizzas', similarity=0.7005000114440918)
+Row(neighbor='burger', similarity=0.6977999806404114)
+Row(neighbor='snack', similarity=0.6840000152587891)
+Row(neighbor='taco', similarity=0.6787999868392944)
+Row(neighbor='pie', similarity=0.6776999831199646)
+Row(neighbor='chicken', similarity=0.671500027179718)
+Row(neighbor='burgers', similarity=0.6690000295639038)
+===== b_nearest =====
+Row(word='coffee', rank=1, category='Coffee Roasteries', n_business=278, similarity=1.0)
+Row(word='coffee', rank=2, category='Coffee & Tea', n_business=6703, similarity=0.9412999749183655)
+Row(word='coffee', rank=3, category='Coffee & Tea Supplies', n_business=5, similarity=0.8930000066757202)
+Row(word='coffee', rank=4, category='Beer', n_business=2413, similarity=0.7253000140190125)
+Row(word='coffee', rank=5, category='Wine Bars', n_business=1192, similarity=0.7196999788284302)
+Row(word='museum', rank=1, category='Art Museums', n_business=47, similarity=0.8348000049591064)
+Row(word='museum', rank=2, category='Art Galleries', n_business=786, similarity=0.7900999784469604)
+Row(word='museum', rank=3, category='Art Tours', n_business=18, similarity=0.7706000208854675)
+Row(word='museum', rank=4, category='Art Restoration', n_business=10, similarity=0.763700008392334)
+Row(word='museum', rank=5, category='Art Installation', n_business=2, similarity=0.7444000244140625)
+Row(word='pizza', rank=1, category='Pizza', n_business=7093, similarity=1.0)
+Row(word='pizza', rank=2, category='Chicken Shop', n_business=808, similarity=0.7294999957084656)
+Row(word='pizza', rank=3, category='Sandwiches', n_business=8366, similarity=0.7221999764442444)
+Row(word='pizza', rank=4, category='Patisserie/Cake Shop', n_business=117, similarity=0.7197999954223633)
+Row(word='pizza', rank=5, category='Pasta Shops', n_business=193, similarity=0.7060999870300293)
+Row(word='sushi', rank=1, category='Sushi Bars', n_business=1717, similarity=0.8190000057220459)
+Row(word='sushi', rank=2, category='Seafood', n_business=3539, similarity=0.6692000031471252)
+Row(word='sushi', rank=3, category='Conveyor Belt Sushi', n_business=1, similarity=0.6248999834060669)
+Row(word='sushi', rank=4, category='Sandwiches', n_business=8366, similarity=0.6085000038146973)
+Row(word='sushi', rank=5, category='Diners', n_business=1494, similarity=0.6014000177383423)
+Row(word='vegan', rank=1, category='Vegan', n_business=856, similarity=1.0)
+Row(word='vegan', rank=2, category='Vegetarian', n_business=1158, similarity=0.8162999749183655)
+Row(word='vegan', rank=3, category='Halal', n_business=362, similarity=0.5196999907493591)
+Row(word='vegan', rank=4, category='Kosher', n_business=73, similarity=0.4869000017642975)
+Row(word='vegan', rank=5, category='Pet Hospice', n_business=37, similarity=0.4593000113964081)
+===== no_vector =====
+Row(n_categories=1311, n_without_vector=32)
+===== no_vector_list =====
+Row(category='Endodontists', n_business=706)
+Row(category='Gastropubs', n_business=513)
+Row(category='Periodontists', n_business=464)
+Row(category='Signmaking', n_business=204)
+Row(category='Creperies', n_business=165)
+Row(category='Paddleboarding', n_business=98)
+Row(category='Donairs', n_business=85)
+Row(category='Macarons', n_business=53)
+Row(category='Estheticians', n_business=48)
+Row(category='Prosthodontists', n_business=41)
+Row(category='& Probates', n_business=38)
+Row(category='Eatertainment', n_business=28)
+Row(category='Poutineries', n_business=26)
+Row(category='Cideries', n_business=25)
+Row(category='Halotherapy', n_business=23)
+Row(category='Colonics', n_business=20)
+Row(category='Ziplining', n_business=12)
+Row(category='Immunodermatologists', n_business=5)
+Row(category='Meaderies', n_business=5)
+Row(category='Neurotologists', n_business=5)
+Row(category='Phlebologists', n_business=4)
+Row(category='Proctologists', n_business=4)
+Row(category='Flyboarding', n_business=3)
+Row(category='Neuropathologists', n_business=3)
+Row(category='Otologists', n_business=2)
+Row(category='Donburi', n_business=1)
+Row(category='Hepatologists', n_business=1)
+Row(category='Lahmacun', n_business=1)
+Row(category='Makerspaces', n_business=1)
+Row(category='Mohels', n_business=1)
+Row(category='Parklets', n_business=1)
+Row(category='Pickleball', n_business=1)
+===== explain (a) NEAREST BY =====
+== Physical Plan ==
+AdaptiveSparkPlan (56)
++- == Final Plan ==
+   ResultQueryStage (33)
+   +- * Sort (32)
+      +- AQEShuffleRead (31), coalesced
+         +- ShuffleQueryStage (30), Statistics(sizeInBytes=2.8 KiB, rowCount=50)
+            +- Exchange (29)
+               +- * Project (28)
+                  +- * Filter (27)
+                     +- Window (26)
+                        +- WindowGroupLimit (25)
+                           +- * Sort (24)
+                              +- AQEShuffleRead (23), coalesced
+                                 +- ShuffleQueryStage (22), Statistics(sizeInBytes=2.5 KiB, rowCount=50)
+                                    +- Exchange (21)
+                                       +- WindowGroupLimit (20)
+                                          +- * Sort (19)
+                                             +- * Project (18)
+                                                +- * Filter (17)
+                                                   +- * Generate (16)
+                                                      +- * Filter (15)
+                                                         +- SortAggregate (14)
+                                                            +- * Sort (13)
+                                                               +- AQEShuffleRead (12), coalesced
+                                                                  +- ShuffleQueryStage (11), Statistics(sizeInBytes=113.6 KiB, rowCount=20)
+                                                                     +- Exchange (10)
+                                                                        +- SortAggregate (9)
+                                                                           +- * Sort (8)
+                                                                              +- CartesianProduct Inner (7)
+                                                                                 :- * Project (4)
+                                                                                 :  +- * Filter (3)
+                                                                                 :     +- * ColumnarToRow (2)
+                                                                                 :        +- Scan parquet  (1)
+                                                                                 +- * ColumnarToRow (6)
+                                                                                    +- Scan parquet  (5)
++- == Initial Plan ==
+   Sort (55)
+   +- Exchange (54)
+      +- Project (53)
+         +- Filter (52)
+            +- Window (51)
+               +- WindowGroupLimit (50)
+                  +- Sort (49)
+                     +- Exchange (48)
+                        +- WindowGroupLimit (47)
+                           +- Sort (46)
+                              +- Project (45)
+                                 +- Filter (44)
+                                    +- Generate (43)
+                                       +- Filter (42)
+                                          +- SortAggregate (41)
+                                             +- Sort (40)
+                                                +- Exchange (39)
+                                                   +- SortAggregate (38)
+                                                      +- Sort (37)
+                                                         +- CartesianProduct Inner (36)
+                                                            :- Project (35)
+                                                            :  +- Filter (34)
+                                                            :     +- Scan parquet  (1)
+                                                            +- Scan parquet  (5)
+
+
+(1) Scan parquet 
+Output [2]: [word#0, vec#1]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+PushedFilters: [In(word, [coffee,museum,pizza,sushi,vegan])]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [word#0, vec#1]
+
+(3) Filter [codegen id : 1]
+Input [2]: [word#0, vec#1]
+Condition : word#0 IN (pizza,sushi,coffee,vegan,museum)
+
+(4) Project [codegen id : 1]
+Output [3]: [word#0, vec#1, uuid(Some(-1126018396613137132)) AS __qid#237]
+Input [2]: [word#0, vec#1]
+
+(5) Scan parquet 
+Output [2]: [word#23, vec#24]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(6) ColumnarToRow [codegen id : 2]
+Input [2]: [word#23, vec#24]
+
+(7) CartesianProduct
+Join type: Inner
+Join condition: None
+
+(8) Sort [codegen id : 3]
+Input [5]: [word#0, vec#1, __qid#237, word#23, vec#24]
+Arguments: [__qid#237 ASC NULLS FIRST], false, 0
+
+(9) SortAggregate
+Input [5]: [word#0, vec#1, __qid#237, word#23, vec#24]
+Keys [1]: [__qid#237]
+Functions [3]: [partial_first(word#0, false), partial_first(vec#1, false), partial_max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)]
+Aggregate Attributes [7]: [first#242, valueSet#243, first#244, valueSet#245, values#246, orderings#247, heapIndices#248]
+Results [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+
+(10) Exchange
+Input [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Arguments: hashpartitioning(__qid#237, 200), ENSURE_REQUIREMENTS, [plan_id=167]
+
+(11) ShuffleQueryStage
+Output [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Arguments: 0
+
+(12) AQEShuffleRead
+Input [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Arguments: coalesced
+
+(13) Sort [codegen id : 4]
+Input [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Arguments: [__qid#237 ASC NULLS FIRST], false, 0
+
+(14) SortAggregate
+Input [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Keys [1]: [__qid#237]
+Functions [3]: [first(word#0, false), first(vec#1, false), max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)]
+Aggregate Attributes [3]: [first(word#0)()#240, first(vec#1)()#241, max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)#238]
+Results [3]: [first(word#0)()#240 AS word#21, first(vec#1)()#241 AS vec#22, max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)#238 AS __nearest_matches__#239]
+
+(15) Filter [codegen id : 5]
+Input [3]: [word#21, vec#22, __nearest_matches__#239]
+Condition : (((size(__nearest_matches__#239, false) > 0) AND isnotnull(__nearest_matches__#239)) AND isnotnull(word#21))
+
+(16) Generate [codegen id : 5]
+Input [3]: [word#21, vec#22, __nearest_matches__#239]
+Arguments: inline(__nearest_matches__#239), [word#21, vec#22], false, [word#23, vec#24]
+
+(17) Filter [codegen id : 5]
+Input [4]: [word#21, vec#22, word#23, vec#24]
+Condition : (isnotnull(word#23) AND NOT (word#23 = word#21))
+
+(18) Project [codegen id : 5]
+Output [3]: [word#21, word#23 AS neighbor#17, static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#22, vec#24, vector_cosine_similarity)) AS similarity#18]
+Input [4]: [word#21, vec#22, word#23, vec#24]
+
+(19) Sort [codegen id : 5]
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21 ASC NULLS FIRST, similarity#18 DESC NULLS LAST], false, 0
+
+(20) WindowGroupLimit
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21], [similarity#18 DESC NULLS LAST], row_number(), 10, Partial
+
+(21) Exchange
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: hashpartitioning(word#21, 200), ENSURE_REQUIREMENTS, [plan_id=298]
+
+(22) ShuffleQueryStage
+Output [3]: [word#21, neighbor#17, similarity#18]
+Arguments: 1
+
+(23) AQEShuffleRead
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: coalesced
+
+(24) Sort [codegen id : 6]
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21 ASC NULLS FIRST, similarity#18 DESC NULLS LAST], false, 0
+
+(25) WindowGroupLimit
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21], [similarity#18 DESC NULLS LAST], row_number(), 10, Final
+
+(26) Window
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [row_number() windowspecdefinition(word#21, similarity#18 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rank#19], [word#21], [similarity#18 DESC NULLS LAST]
+
+(27) Filter [codegen id : 7]
+Input [4]: [word#21, neighbor#17, similarity#18, rank#19]
+Condition : (rank#19 <= 10)
+
+(28) Project [codegen id : 7]
+Output [4]: [word#21, rank#19, neighbor#17, round(similarity#18, 4) AS similarity#20]
+Input [4]: [word#21, neighbor#17, similarity#18, rank#19]
+
+(29) Exchange
+Input [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: rangepartitioning(word#21 ASC NULLS FIRST, rank#19 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=373]
+
+(30) ShuffleQueryStage
+Output [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: 2
+
+(31) AQEShuffleRead
+Input [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: coalesced
+
+(32) Sort [codegen id : 8]
+Input [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: [word#21 ASC NULLS FIRST, rank#19 ASC NULLS FIRST], true, 0
+
+(33) ResultQueryStage
+Output [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: 3
+
+(34) Filter
+Input [2]: [word#0, vec#1]
+Condition : word#0 IN (pizza,sushi,coffee,vegan,museum)
+
+(35) Project
+Output [3]: [word#0, vec#1, uuid(Some(-1126018396613137132)) AS __qid#237]
+Input [2]: [word#0, vec#1]
+
+(36) CartesianProduct
+Join type: Inner
+Join condition: None
+
+(37) Sort
+Input [5]: [word#0, vec#1, __qid#237, word#23, vec#24]
+Arguments: [__qid#237 ASC NULLS FIRST], false, 0
+
+(38) SortAggregate
+Input [5]: [word#0, vec#1, __qid#237, word#23, vec#24]
+Keys [1]: [__qid#237]
+Functions [3]: [partial_first(word#0, false), partial_first(vec#1, false), partial_max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)]
+Aggregate Attributes [7]: [first#242, valueSet#243, first#244, valueSet#245, values#246, orderings#247, heapIndices#248]
+Results [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+
+(39) Exchange
+Input [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Arguments: hashpartitioning(__qid#237, 200), ENSURE_REQUIREMENTS, [plan_id=83]
+
+(40) Sort
+Input [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Arguments: [__qid#237 ASC NULLS FIRST], false, 0
+
+(41) SortAggregate
+Input [8]: [__qid#237, first#249, valueSet#250, first#251, valueSet#252, values#253, orderings#254, heapIndices#255]
+Keys [1]: [__qid#237]
+Functions [3]: [first(word#0, false), first(vec#1, false), max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)]
+Aggregate Attributes [3]: [first(word#0)()#240, first(vec#1)()#241, max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)#238]
+Results [3]: [first(word#0)()#240 AS word#21, first(vec#1)()#241 AS vec#22, max_by(named_struct(word, word#23, vec, vec#24), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#24, vector_cosine_similarity)), 11, false, 0, 0)#238 AS __nearest_matches__#239]
+
+(42) Filter
+Input [3]: [word#21, vec#22, __nearest_matches__#239]
+Condition : (((size(__nearest_matches__#239, false) > 0) AND isnotnull(__nearest_matches__#239)) AND isnotnull(word#21))
+
+(43) Generate
+Input [3]: [word#21, vec#22, __nearest_matches__#239]
+Arguments: inline(__nearest_matches__#239), [word#21, vec#22], false, [word#23, vec#24]
+
+(44) Filter
+Input [4]: [word#21, vec#22, word#23, vec#24]
+Condition : (isnotnull(word#23) AND NOT (word#23 = word#21))
+
+(45) Project
+Output [3]: [word#21, word#23 AS neighbor#17, static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#22, vec#24, vector_cosine_similarity)) AS similarity#18]
+Input [4]: [word#21, vec#22, word#23, vec#24]
+
+(46) Sort
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21 ASC NULLS FIRST, similarity#18 DESC NULLS LAST], false, 0
+
+(47) WindowGroupLimit
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21], [similarity#18 DESC NULLS LAST], row_number(), 10, Partial
+
+(48) Exchange
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: hashpartitioning(word#21, 200), ENSURE_REQUIREMENTS, [plan_id=94]
+
+(49) Sort
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21 ASC NULLS FIRST, similarity#18 DESC NULLS LAST], false, 0
+
+(50) WindowGroupLimit
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [word#21], [similarity#18 DESC NULLS LAST], row_number(), 10, Final
+
+(51) Window
+Input [3]: [word#21, neighbor#17, similarity#18]
+Arguments: [row_number() windowspecdefinition(word#21, similarity#18 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rank#19], [word#21], [similarity#18 DESC NULLS LAST]
+
+(52) Filter
+Input [4]: [word#21, neighbor#17, similarity#18, rank#19]
+Condition : (rank#19 <= 10)
+
+(53) Project
+Output [4]: [word#21, rank#19, neighbor#17, round(similarity#18, 4) AS similarity#20]
+Input [4]: [word#21, neighbor#17, similarity#18, rank#19]
+
+(54) Exchange
+Input [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: rangepartitioning(word#21 ASC NULLS FIRST, rank#19 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=101]
+
+(55) Sort
+Input [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: [word#21 ASC NULLS FIRST, rank#19 ASC NULLS FIRST], true, 0
+
+(56) AdaptiveSparkPlan
+Output [4]: [word#21, rank#19, neighbor#17, similarity#20]
+Arguments: isFinalPlan=true
+
+
+===== explain (a) ORDER BY LIMIT, pizza =====
+== Physical Plan ==
+TakeOrderedAndProject (10)
++- * Project (9)
+   +- CartesianProduct Inner (8)
+      :- * Project (4)
+      :  +- * Filter (3)
+      :     +- * ColumnarToRow (2)
+      :        +- Scan parquet  (1)
+      +- * Filter (7)
+         +- * ColumnarToRow (6)
+            +- Scan parquet  (5)
+
+
+(1) Scan parquet 
+Output [2]: [word#0, vec#1]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+PushedFilters: [IsNotNull(word), EqualTo(word,pizza)]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [word#0, vec#1]
+
+(3) Filter [codegen id : 1]
+Input [2]: [word#0, vec#1]
+Condition : (isnotnull(word#0) AND (word#0 = pizza))
+
+(4) Project [codegen id : 1]
+Output [1]: [vec#1]
+Input [2]: [word#0, vec#1]
+
+(5) Scan parquet 
+Output [2]: [word#28, vec#29]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+PushedFilters: [IsNotNull(word), Not(EqualTo(word,pizza))]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(6) ColumnarToRow [codegen id : 2]
+Input [2]: [word#28, vec#29]
+
+(7) Filter [codegen id : 2]
+Input [2]: [word#28, vec#29]
+Condition : (isnotnull(word#28) AND NOT (word#28 = pizza))
+
+(8) CartesianProduct
+Join type: Inner
+Join condition: None
+
+(9) Project [codegen id : 3]
+Output [4]: [word#28 AS neighbor#26, round(static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#29, vector_cosine_similarity)), 4) AS similarity#27, vec#1, vec#29]
+Input [3]: [vec#1, word#28, vec#29]
+
+(10) TakeOrderedAndProject
+Input [4]: [neighbor#26, similarity#27, vec#1, vec#29]
+Arguments: 10, [static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#29, vector_cosine_similarity)) DESC NULLS LAST], [neighbor#26, similarity#27]
+
+
+===== explain (b) NEAREST BY =====
+== Physical Plan ==
+AdaptiveSparkPlan (116)
++- == Final Plan ==
+   ResultQueryStage (70)
+   +- * Sort (69)
+      +- AQEShuffleRead (68), coalesced
+         +- ShuffleQueryStage (67), Statistics(sizeInBytes=1776.0 B, rowCount=25)
+            +- Exchange (66)
+               +- * Project (65)
+                  +- Window (64)
+                     +- * Sort (63)
+                        +- AQEShuffleRead (62), coalesced
+                           +- ShuffleQueryStage (61), Statistics(sizeInBytes=1576.0 B, rowCount=25)
+                              +- Exchange (60)
+                                 +- * Project (59)
+                                    +- * Generate (58)
+                                       +- * Filter (57)
+                                          +- SortAggregate (56)
+                                             +- * Sort (55)
+                                                +- AQEShuffleRead (54), coalesced
+                                                   +- ShuffleQueryStage (53), Statistics(sizeInBytes=14.7 KiB, rowCount=5)
+                                                      +- Exchange (52)
+                                                         +- SortAggregate (51)
+                                                            +- * Sort (50)
+                                                               +- * BroadcastNestedLoopJoin Inner BuildRight (49)
+                                                                  :- * Project (4)
+                                                                  :  +- * Filter (3)
+                                                                  :     +- * ColumnarToRow (2)
+                                                                  :        +- Scan parquet  (1)
+                                                                  +- BroadcastQueryStage (48), Statistics(sizeInBytes=591.0 KiB, rowCount=1.28E+3)
+                                                                     +- BroadcastExchange (47)
+                                                                        +- SortAggregate (46)
+                                                                           +- * Sort (45)
+                                                                              +- AQEShuffleRead (44), coalesced
+                                                                                 +- ShuffleQueryStage (43), Statistics(sizeInBytes=579.5 KiB, rowCount=1.30E+3)
+                                                                                    +- Exchange (42)
+                                                                                       +- SortAggregate (41)
+                                                                                          +- * Sort (40)
+                                                                                             +- * Project (39)
+                                                                                                +- * BroadcastHashJoin Inner BuildRight (38)
+                                                                                                   :- * Project (22)
+                                                                                                   :  +- * BroadcastHashJoin Inner BuildLeft (21)
+                                                                                                   :     :- BroadcastQueryStage (17), Statistics(sizeInBytes=4.1 MiB, rowCount=2.43E+3)
+                                                                                                   :     :  +- BroadcastExchange (16)
+                                                                                                   :     :     +- * Project (15)
+                                                                                                   :     :        +- * Filter (14)
+                                                                                                   :     :           +- * Generate (13)
+                                                                                                   :     :              +- * HashAggregate (12)
+                                                                                                   :     :                 +- AQEShuffleRead (11), coalesced
+                                                                                                   :     :                    +- ShuffleQueryStage (10), Statistics(sizeInBytes=156.4 KiB, rowCount=4.84E+3)
+                                                                                                   :     :                       +- Exchange (9)
+                                                                                                   :     :                          +- * HashAggregate (8)
+                                                                                                   :     :                             +- * Generate (7)
+                                                                                                   :     :                                +- * ColumnarToRow (6)
+                                                                                                   :     :                                   +- Scan parquet  (5)
+                                                                                                   :     +- * Filter (20)
+                                                                                                   :        +- * ColumnarToRow (19)
+                                                                                                   :           +- Scan parquet  (18)
+                                                                                                   +- BroadcastQueryStage (37), Statistics(sizeInBytes=4.1 MiB, rowCount=1.31E+3)
+                                                                                                      +- BroadcastExchange (36)
+                                                                                                         +- * HashAggregate (35)
+                                                                                                            +- AQEShuffleRead (34), coalesced
+                                                                                                               +- ShuffleQueryStage (33), Statistics(sizeInBytes=194.7 KiB, rowCount=4.85E+3)
+                                                                                                                  +- Exchange (32)
+                                                                                                                     +- * HashAggregate (31)
+                                                                                                                        +- * HashAggregate (30)
+                                                                                                                           +- AQEShuffleRead (29), coalesced
+                                                                                                                              +- ShuffleQueryStage (28), Statistics(sizeInBytes=40.3 MiB, rowCount=6.69E+5)
+                                                                                                                                 +- Exchange (27)
+                                                                                                                                    +- * HashAggregate (26)
+                                                                                                                                       +- * Generate (25)
+                                                                                                                                          +- * ColumnarToRow (24)
+                                                                                                                                             +- Scan parquet  (23)
++- == Initial Plan ==
+   Sort (115)
+   +- Exchange (114)
+      +- Project (113)
+         +- Window (112)
+            +- Sort (111)
+               +- Exchange (110)
+                  +- Project (109)
+                     +- Generate (108)
+                        +- Filter (107)
+                           +- SortAggregate (106)
+                              +- Sort (105)
+                                 +- Exchange (104)
+                                    +- SortAggregate (103)
+                                       +- Sort (102)
+                                          +- CartesianProduct Inner (101)
+                                             :- Project (73)
+                                             :  +- Filter (72)
+                                             :     +- Scan parquet  (71)
+                                             +- SortAggregate (100)
+                                                +- Sort (99)
+                                                   +- Exchange (98)
+                                                      +- SortAggregate (97)
+                                                         +- Sort (96)
+                                                            +- Project (95)
+                                                               +- BroadcastHashJoin Inner BuildRight (94)
+                                                                  :- Project (85)
+                                                                  :  +- BroadcastHashJoin Inner BuildLeft (84)
+                                                                  :     :- BroadcastExchange (81)
+                                                                  :     :  +- Project (80)
+                                                                  :     :     +- Filter (79)
+                                                                  :     :        +- Generate (78)
+                                                                  :     :           +- HashAggregate (77)
+                                                                  :     :              +- Exchange (76)
+                                                                  :     :                 +- HashAggregate (75)
+                                                                  :     :                    +- Generate (74)
+                                                                  :     :                       +- Scan parquet  (5)
+                                                                  :     +- Filter (83)
+                                                                  :        +- Scan parquet  (82)
+                                                                  +- BroadcastExchange (93)
+                                                                     +- HashAggregate (92)
+                                                                        +- Exchange (91)
+                                                                           +- HashAggregate (90)
+                                                                              +- HashAggregate (89)
+                                                                                 +- Exchange (88)
+                                                                                    +- HashAggregate (87)
+                                                                                       +- Generate (86)
+                                                                                          +- Scan parquet  (23)
+
+
+(1) Scan parquet 
+Output [2]: [word#0, vec#1]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+PushedFilters: [In(word, [coffee,museum,pizza,sushi,vegan])]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(2) ColumnarToRow [codegen id : 8]
+Input [2]: [word#0, vec#1]
+
+(3) Filter [codegen id : 8]
+Input [2]: [word#0, vec#1]
+Condition : word#0 IN (pizza,sushi,coffee,vegan,museum)
+
+(4) Project [codegen id : 8]
+Output [3]: [word#0, vec#1, uuid(Some(-4011736130487536134)) AS __qid#278]
+Input [2]: [word#0, vec#1]
+
+(5) Scan parquet 
+Output [1]: [categories#14]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/business]
+ReadSchema: struct<categories:string>
+
+(6) ColumnarToRow [codegen id : 1]
+Input [1]: [categories#14]
+
+(7) Generate [codegen id : 1]
+Input [1]: [categories#14]
+Arguments: explode(split(categories#14, , , -1)), false, [category#94]
+
+(8) HashAggregate [codegen id : 1]
+Input [1]: [category#94]
+Keys [1]: [category#94]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [category#94]
+
+(9) Exchange
+Input [1]: [category#94]
+Arguments: hashpartitioning(category#94, 200), ENSURE_REQUIREMENTS, [plan_id=730]
+
+(10) ShuffleQueryStage
+Output [1]: [category#94]
+Arguments: 0
+
+(11) AQEShuffleRead
+Input [1]: [category#94]
+Arguments: coalesced
+
+(12) HashAggregate [codegen id : 4]
+Input [1]: [category#94]
+Keys [1]: [category#94]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [category#94]
+
+(13) Generate [codegen id : 4]
+Input [1]: [category#94]
+Arguments: explode(split(lower(category#94), [^a-z]+, -1)), [category#94], false, [w#96]
+
+(14) Filter [codegen id : 4]
+Input [2]: [category#94, w#96]
+Condition : NOT (w#96 = )
+
+(15) Project [codegen id : 4]
+Output [2]: [category#94, w#96 AS word#89]
+Input [2]: [category#94, w#96]
+
+(16) BroadcastExchange
+Input [2]: [category#94, word#89]
+Arguments: HashedRelationBroadcastMode(List(input[1, string, false]),false), [plan_id=1187]
+
+(17) BroadcastQueryStage
+Output [2]: [category#94, word#89]
+Arguments: 3
+
+(18) Scan parquet 
+Output [2]: [word#118, vec#119]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+PushedFilters: [Not(EqualTo(word,)), IsNotNull(word)]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(19) ColumnarToRow
+Input [2]: [word#118, vec#119]
+
+(20) Filter
+Input [2]: [word#118, vec#119]
+Condition : (NOT (word#118 = ) AND isnotnull(word#118))
+
+(21) BroadcastHashJoin [codegen id : 6]
+Left keys [1]: [word#89]
+Right keys [1]: [word#118]
+Join type: Inner
+Join condition: None
+
+(22) Project [codegen id : 6]
+Output [2]: [category#94, vec#119]
+Input [4]: [category#94, word#89, word#118, vec#119]
+
+(23) Scan parquet 
+Output [2]: [business_id#103, categories#115]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/business]
+ReadSchema: struct<business_id:string,categories:string>
+
+(24) ColumnarToRow [codegen id : 2]
+Input [2]: [business_id#103, categories#115]
+
+(25) Generate [codegen id : 2]
+Input [2]: [business_id#103, categories#115]
+Arguments: explode(split(categories#115, , , -1)), [business_id#103], false, [category#101]
+
+(26) HashAggregate [codegen id : 2]
+Input [2]: [business_id#103, category#101]
+Keys [2]: [category#101, business_id#103]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [category#101, business_id#103]
+
+(27) Exchange
+Input [2]: [category#101, business_id#103]
+Arguments: hashpartitioning(category#101, business_id#103, 200), ENSURE_REQUIREMENTS, [plan_id=757]
+
+(28) ShuffleQueryStage
+Output [2]: [category#101, business_id#103]
+Arguments: 1
+
+(29) AQEShuffleRead
+Input [2]: [category#101, business_id#103]
+Arguments: coalesced
+
+(30) HashAggregate [codegen id : 3]
+Input [2]: [category#101, business_id#103]
+Keys [2]: [category#101, business_id#103]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [category#101, business_id#103]
+
+(31) HashAggregate [codegen id : 3]
+Input [2]: [category#101, business_id#103]
+Keys [1]: [category#101]
+Functions [1]: [partial_count(distinct business_id#103)]
+Aggregate Attributes [1]: [count(business_id#103)#102L]
+Results [2]: [category#101, count#303L]
+
+(32) Exchange
+Input [2]: [category#101, count#303L]
+Arguments: hashpartitioning(category#101, 200), ENSURE_REQUIREMENTS, [plan_id=988]
+
+(33) ShuffleQueryStage
+Output [2]: [category#101, count#303L]
+Arguments: 2
+
+(34) AQEShuffleRead
+Input [2]: [category#101, count#303L]
+Arguments: coalesced
+
+(35) HashAggregate [codegen id : 5]
+Input [2]: [category#101, count#303L]
+Keys [1]: [category#101]
+Functions [1]: [count(distinct business_id#103)]
+Aggregate Attributes [1]: [count(business_id#103)#102L]
+Results [2]: [category#101, count(business_id#103)#102L AS n_business#100L]
+
+(36) BroadcastExchange
+Input [2]: [category#101, n_business#100L]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1385]
+
+(37) BroadcastQueryStage
+Output [2]: [category#101, n_business#100L]
+Arguments: 4
+
+(38) BroadcastHashJoin [codegen id : 6]
+Left keys [1]: [category#94]
+Right keys [1]: [category#101]
+Join type: Inner
+Join condition: None
+
+(39) Project [codegen id : 6]
+Output [3]: [vec#119, category#101, n_business#100L]
+Input [4]: [category#94, vec#119, category#101, n_business#100L]
+
+(40) Sort [codegen id : 6]
+Input [3]: [vec#119, category#101, n_business#100L]
+Arguments: [category#101 ASC NULLS FIRST, n_business#100L ASC NULLS FIRST], false, 0
+
+(41) SortAggregate
+Input [3]: [vec#119, category#101, n_business#100L]
+Keys [2]: [category#101, n_business#100L]
+Functions [1]: [partial_vector_avg(vec#119, 0, 0)]
+Aggregate Attributes [2]: [acc#297, count#298L]
+Results [4]: [category#101, n_business#100L, acc#299, count#300L]
+
+(42) Exchange
+Input [4]: [category#101, n_business#100L, acc#299, count#300L]
+Arguments: hashpartitioning(category#101, n_business#100L, 200), ENSURE_REQUIREMENTS, [plan_id=1669]
+
+(43) ShuffleQueryStage
+Output [4]: [category#101, n_business#100L, acc#299, count#300L]
+Arguments: 5
+
+(44) AQEShuffleRead
+Input [4]: [category#101, n_business#100L, acc#299, count#300L]
+Arguments: coalesced
+
+(45) Sort [codegen id : 7]
+Input [4]: [category#101, n_business#100L, acc#299, count#300L]
+Arguments: [category#101 ASC NULLS FIRST, n_business#100L ASC NULLS FIRST], false, 0
+
+(46) SortAggregate
+Input [4]: [category#101, n_business#100L, acc#299, count#300L]
+Keys [2]: [category#101, n_business#100L]
+Functions [1]: [vector_avg(vec#119, 0, 0)]
+Aggregate Attributes [1]: [vector_avg(vec#119, 0, 0)#117]
+Results [3]: [category#101, n_business#100L, vector_avg(vec#119, 0, 0)#117 AS vec#85]
+
+(47) BroadcastExchange
+Input [3]: [category#101, n_business#100L, vec#85]
+Arguments: IdentityBroadcastMode, [plan_id=1806]
+
+(48) BroadcastQueryStage
+Output [3]: [category#101, n_business#100L, vec#85]
+Arguments: 6
+
+(49) BroadcastNestedLoopJoin [codegen id : 8]
+Join type: Inner
+Join condition: None
+
+(50) Sort [codegen id : 8]
+Input [6]: [word#0, vec#1, __qid#278, category#101, n_business#100L, vec#85]
+Arguments: [__qid#278 ASC NULLS FIRST], false, 0
+
+(51) SortAggregate
+Input [6]: [word#0, vec#1, __qid#278, category#101, n_business#100L, vec#85]
+Keys [1]: [__qid#278]
+Functions [3]: [partial_first(word#0, false), partial_first(vec#1, false), partial_max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)]
+Aggregate Attributes [7]: [first#283, valueSet#284, first#285, valueSet#286, values#287, orderings#288, heapIndices#289]
+Results [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+
+(52) Exchange
+Input [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Arguments: hashpartitioning(__qid#278, 200), ENSURE_REQUIREMENTS, [plan_id=1923]
+
+(53) ShuffleQueryStage
+Output [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Arguments: 7
+
+(54) AQEShuffleRead
+Input [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Arguments: coalesced
+
+(55) Sort [codegen id : 9]
+Input [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Arguments: [__qid#278 ASC NULLS FIRST], false, 0
+
+(56) SortAggregate
+Input [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Keys [1]: [__qid#278]
+Functions [3]: [first(word#0, false), first(vec#1, false), max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)]
+Aggregate Attributes [3]: [first(word#0)()#281, first(vec#1)()#282, max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)#279]
+Results [3]: [first(word#0)()#281 AS word#80, first(vec#1)()#282 AS vec#81, max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)#279 AS __nearest_matches__#280]
+
+(57) Filter [codegen id : 10]
+Input [3]: [word#80, vec#81, __nearest_matches__#280]
+Condition : ((size(__nearest_matches__#280, false) > 0) AND isnotnull(__nearest_matches__#280))
+
+(58) Generate [codegen id : 10]
+Input [3]: [word#80, vec#81, __nearest_matches__#280]
+Arguments: inline(__nearest_matches__#280), [word#80, vec#81], false, [category#83, n_business#84L, vec#85]
+
+(59) Project [codegen id : 10]
+Output [4]: [word#80, category#83, n_business#84L, static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#81, vec#85, vector_cosine_similarity)) AS similarity#77]
+Input [5]: [word#80, vec#81, category#83, n_business#84L, vec#85]
+
+(60) Exchange
+Input [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: hashpartitioning(word#80, 200), ENSURE_REQUIREMENTS, [plan_id=2013]
+
+(61) ShuffleQueryStage
+Output [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: 8
+
+(62) AQEShuffleRead
+Input [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: coalesced
+
+(63) Sort [codegen id : 11]
+Input [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: [word#80 ASC NULLS FIRST, similarity#77 DESC NULLS LAST], false, 0
+
+(64) Window
+Input [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: [row_number() windowspecdefinition(word#80, similarity#77 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rank#78], [word#80], [similarity#77 DESC NULLS LAST]
+
+(65) Project [codegen id : 12]
+Output [5]: [word#80, rank#78, category#83, n_business#84L, round(similarity#77, 4) AS similarity#79]
+Input [5]: [word#80, category#83, n_business#84L, similarity#77, rank#78]
+
+(66) Exchange
+Input [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: rangepartitioning(word#80 ASC NULLS FIRST, rank#78 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=2073]
+
+(67) ShuffleQueryStage
+Output [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: 9
+
+(68) AQEShuffleRead
+Input [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: coalesced
+
+(69) Sort [codegen id : 13]
+Input [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: [word#80 ASC NULLS FIRST, rank#78 ASC NULLS FIRST], true, 0
+
+(70) ResultQueryStage
+Output [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: 10
+
+(71) Scan parquet 
+Output [2]: [word#0, vec#1]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+PushedFilters: [In(word, [coffee,museum,pizza,sushi,vegan])]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(72) Filter
+Input [2]: [word#0, vec#1]
+Condition : word#0 IN (pizza,sushi,coffee,vegan,museum)
+
+(73) Project
+Output [3]: [word#0, vec#1, uuid(Some(-4011736130487536134)) AS __qid#278]
+Input [2]: [word#0, vec#1]
+
+(74) Generate
+Input [1]: [categories#14]
+Arguments: explode(split(categories#14, , , -1)), false, [category#94]
+
+(75) HashAggregate
+Input [1]: [category#94]
+Keys [1]: [category#94]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [category#94]
+
+(76) Exchange
+Input [1]: [category#94]
+Arguments: hashpartitioning(category#94, 200), ENSURE_REQUIREMENTS, [plan_id=591]
+
+(77) HashAggregate
+Input [1]: [category#94]
+Keys [1]: [category#94]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [category#94]
+
+(78) Generate
+Input [1]: [category#94]
+Arguments: explode(split(lower(category#94), [^a-z]+, -1)), [category#94], false, [w#96]
+
+(79) Filter
+Input [2]: [category#94, w#96]
+Condition : NOT (w#96 = )
+
+(80) Project
+Output [2]: [category#94, w#96 AS word#89]
+Input [2]: [category#94, w#96]
+
+(81) BroadcastExchange
+Input [2]: [category#94, word#89]
+Arguments: HashedRelationBroadcastMode(List(input[1, string, false]),false), [plan_id=597]
+
+(82) Scan parquet 
+Output [2]: [word#118, vec#119]
+Batched: true
+Location: InMemoryFileIndex [file:/home/stavie/advdb/parquet/glove]
+PushedFilters: [Not(EqualTo(word,)), IsNotNull(word)]
+ReadSchema: struct<word:string,vec:array<float>>
+
+(83) Filter
+Input [2]: [word#118, vec#119]
+Condition : (NOT (word#118 = ) AND isnotnull(word#118))
+
+(84) BroadcastHashJoin
+Left keys [1]: [word#89]
+Right keys [1]: [word#118]
+Join type: Inner
+Join condition: None
+
+(85) Project
+Output [2]: [category#94, vec#119]
+Input [4]: [category#94, word#89, word#118, vec#119]
+
+(86) Generate
+Input [2]: [business_id#103, categories#115]
+Arguments: explode(split(categories#115, , , -1)), [business_id#103], false, [category#101]
+
+(87) HashAggregate
+Input [2]: [business_id#103, category#101]
+Keys [2]: [category#101, business_id#103]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [category#101, business_id#103]
+
+(88) Exchange
+Input [2]: [category#101, business_id#103]
+Arguments: hashpartitioning(category#101, business_id#103, 200), ENSURE_REQUIREMENTS, [plan_id=600]
+
+(89) HashAggregate
+Input [2]: [category#101, business_id#103]
+Keys [2]: [category#101, business_id#103]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [category#101, business_id#103]
+
+(90) HashAggregate
+Input [2]: [category#101, business_id#103]
+Keys [1]: [category#101]
+Functions [1]: [partial_count(distinct business_id#103)]
+Aggregate Attributes [1]: [count(business_id#103)#102L]
+Results [2]: [category#101, count#303L]
+
+(91) Exchange
+Input [2]: [category#101, count#303L]
+Arguments: hashpartitioning(category#101, 200), ENSURE_REQUIREMENTS, [plan_id=604]
+
+(92) HashAggregate
+Input [2]: [category#101, count#303L]
+Keys [1]: [category#101]
+Functions [1]: [count(distinct business_id#103)]
+Aggregate Attributes [1]: [count(business_id#103)#102L]
+Results [2]: [category#101, count(business_id#103)#102L AS n_business#100L]
+
+(93) BroadcastExchange
+Input [2]: [category#101, n_business#100L]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=607]
+
+(94) BroadcastHashJoin
+Left keys [1]: [category#94]
+Right keys [1]: [category#101]
+Join type: Inner
+Join condition: None
+
+(95) Project
+Output [3]: [vec#119, category#101, n_business#100L]
+Input [4]: [category#94, vec#119, category#101, n_business#100L]
+
+(96) Sort
+Input [3]: [vec#119, category#101, n_business#100L]
+Arguments: [category#101 ASC NULLS FIRST, n_business#100L ASC NULLS FIRST], false, 0
+
+(97) SortAggregate
+Input [3]: [vec#119, category#101, n_business#100L]
+Keys [2]: [category#101, n_business#100L]
+Functions [1]: [partial_vector_avg(vec#119, 0, 0)]
+Aggregate Attributes [2]: [acc#297, count#298L]
+Results [4]: [category#101, n_business#100L, acc#299, count#300L]
+
+(98) Exchange
+Input [4]: [category#101, n_business#100L, acc#299, count#300L]
+Arguments: hashpartitioning(category#101, n_business#100L, 200), ENSURE_REQUIREMENTS, [plan_id=614]
+
+(99) Sort
+Input [4]: [category#101, n_business#100L, acc#299, count#300L]
+Arguments: [category#101 ASC NULLS FIRST, n_business#100L ASC NULLS FIRST], false, 0
+
+(100) SortAggregate
+Input [4]: [category#101, n_business#100L, acc#299, count#300L]
+Keys [2]: [category#101, n_business#100L]
+Functions [1]: [vector_avg(vec#119, 0, 0)]
+Aggregate Attributes [1]: [vector_avg(vec#119, 0, 0)#117]
+Results [3]: [category#101, n_business#100L, vector_avg(vec#119, 0, 0)#117 AS vec#85]
+
+(101) CartesianProduct
+Join type: Inner
+Join condition: None
+
+(102) Sort
+Input [6]: [word#0, vec#1, __qid#278, category#101, n_business#100L, vec#85]
+Arguments: [__qid#278 ASC NULLS FIRST], false, 0
+
+(103) SortAggregate
+Input [6]: [word#0, vec#1, __qid#278, category#101, n_business#100L, vec#85]
+Keys [1]: [__qid#278]
+Functions [3]: [partial_first(word#0, false), partial_first(vec#1, false), partial_max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)]
+Aggregate Attributes [7]: [first#283, valueSet#284, first#285, valueSet#286, values#287, orderings#288, heapIndices#289]
+Results [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+
+(104) Exchange
+Input [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Arguments: hashpartitioning(__qid#278, 200), ENSURE_REQUIREMENTS, [plan_id=622]
+
+(105) Sort
+Input [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Arguments: [__qid#278 ASC NULLS FIRST], false, 0
+
+(106) SortAggregate
+Input [8]: [__qid#278, first#290, valueSet#291, first#292, valueSet#293, values#294, orderings#295, heapIndices#296]
+Keys [1]: [__qid#278]
+Functions [3]: [first(word#0, false), first(vec#1, false), max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)]
+Aggregate Attributes [3]: [first(word#0)()#281, first(vec#1)()#282, max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)#279]
+Results [3]: [first(word#0)()#281 AS word#80, first(vec#1)()#282 AS vec#81, max_by(named_struct(category, category#101, n_business, n_business#100L, vec, vec#85), static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#1, vec#85, vector_cosine_similarity)), 5, false, 0, 0)#279 AS __nearest_matches__#280]
+
+(107) Filter
+Input [3]: [word#80, vec#81, __nearest_matches__#280]
+Condition : ((size(__nearest_matches__#280, false) > 0) AND isnotnull(__nearest_matches__#280))
+
+(108) Generate
+Input [3]: [word#80, vec#81, __nearest_matches__#280]
+Arguments: inline(__nearest_matches__#280), [word#80, vec#81], false, [category#83, n_business#84L, vec#85]
+
+(109) Project
+Output [4]: [word#80, category#83, n_business#84L, static_invoke(VectorFunctionImplUtils.vectorCosineSimilarity(vec#81, vec#85, vector_cosine_similarity)) AS similarity#77]
+Input [5]: [word#80, vec#81, category#83, n_business#84L, vec#85]
+
+(110) Exchange
+Input [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: hashpartitioning(word#80, 200), ENSURE_REQUIREMENTS, [plan_id=629]
+
+(111) Sort
+Input [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: [word#80 ASC NULLS FIRST, similarity#77 DESC NULLS LAST], false, 0
+
+(112) Window
+Input [4]: [word#80, category#83, n_business#84L, similarity#77]
+Arguments: [row_number() windowspecdefinition(word#80, similarity#77 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rank#78], [word#80], [similarity#77 DESC NULLS LAST]
+
+(113) Project
+Output [5]: [word#80, rank#78, category#83, n_business#84L, round(similarity#77, 4) AS similarity#79]
+Input [5]: [word#80, category#83, n_business#84L, similarity#77, rank#78]
+
+(114) Exchange
+Input [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: rangepartitioning(word#80 ASC NULLS FIRST, rank#78 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=634]
+
+(115) Sort
+Input [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: [word#80 ASC NULLS FIRST, rank#78 ASC NULLS FIRST], true, 0
+
+(116) AdaptiveSparkPlan
+Output [5]: [word#80, rank#78, category#83, n_business#84L, similarity#79]
+Arguments: isFinalPlan=true
+
+
+>>> q6, epanalipsi 2
+RESULT rep=2 a_nearest=5.46 a_limit_pizza=1.78 b_nearest=4.05 no_vector=1.44 no_vector_list=2.14
+>>> q6, epanalipsi 3
+RESULT rep=3 a_nearest=5.85 a_limit_pizza=1.74 b_nearest=3.53 no_vector=1.56 no_vector_list=1.81
