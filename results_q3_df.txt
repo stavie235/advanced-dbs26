@@ -1,4 +1,4 @@
-RESULT api=df rep=1 seconds=14.00
+RESULT api=df rep=1 seconds=13.56
 Row(reg_year=2004, n_reviews=257, avg_stars=3.794, avg_strictness=0.014, pct_elite=18.29, n_users_no_reviews=0)
 Row(reg_year=2005, n_reviews=8060, avg_stars=3.903, avg_strictness=0.122, pct_elite=57.31, n_users_no_reviews=0)
 Row(reg_year=2006, n_reviews=35152, avg_stars=3.817, avg_strictness=0.051, pct_elite=43.37, n_users_no_reviews=0)
@@ -221,7 +221,7 @@ Results [8]: [reg_year#34, count#99L, sum#100, count#101L, sum#102, count#103L, 
 
 (27) Exchange
 Input [8]: [reg_year#34, count#99L, sum#100, count#101L, sum#102, count#103L, sum#104, count#105L]
-Arguments: hashpartitioning(reg_year#34, 200), ENSURE_REQUIREMENTS, [plan_id=796]
+Arguments: hashpartitioning(reg_year#34, 200), ENSURE_REQUIREMENTS, [plan_id=774]
 
 (28) ShuffleQueryStage
 Output [8]: [reg_year#34, count#99L, sum#100, count#101L, sum#102, count#103L, sum#104, count#105L]
@@ -248,7 +248,7 @@ Input [7]: [reg_year#34, n_reviews#41L, avg_stars#42, avg_strictness#43, pct_eli
 
 (33) Exchange
 Input [6]: [reg_year#86, n_reviews#87L, avg_stars#89, avg_strictness#90, pct_elite#91, n_users_no_reviews#88L]
-Arguments: rangepartitioning(reg_year#86 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=872]
+Arguments: rangepartitioning(reg_year#86 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=850]
 
 (34) ShuffleQueryStage
 Output [6]: [reg_year#86, n_reviews#87L, avg_stars#89, avg_strictness#90, pct_elite#91, n_users_no_reviews#88L]
@@ -444,3 +444,5 @@ Output [6]: [reg_year#86, n_reviews#87L, avg_stars#89, avg_strictness#90, pct_el
 Arguments: isFinalPlan=true
 
 
+RESULT api=df rep=2 seconds=13.54
+RESULT api=df rep=3 seconds=13.38

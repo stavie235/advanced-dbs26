@@ -1,4 +1,4 @@
-RESULT api=sql rep=1 seconds=13.77
+RESULT api=sql rep=1 seconds=13.26
 Row(reg_year=2004, n_reviews=257, avg_stars=3.794, avg_strictness=0.014, pct_elite=18.29, n_users_no_reviews=0)
 Row(reg_year=2005, n_reviews=8060, avg_stars=3.903, avg_strictness=0.122, pct_elite=57.31, n_users_no_reviews=0)
 Row(reg_year=2006, n_reviews=35152, avg_stars=3.817, avg_strictness=0.051, pct_elite=43.37, n_users_no_reviews=0)
@@ -215,7 +215,7 @@ Results [8]: [reg_year#182, count#235L, sum#236, count#237L, sum#238, count#239L
 
 (26) Exchange
 Input [8]: [reg_year#182, count#235L, sum#236, count#237L, sum#238, count#239L, sum#240, count#241L]
-Arguments: hashpartitioning(reg_year#182, 200), ENSURE_REQUIREMENTS, [plan_id=755]
+Arguments: hashpartitioning(reg_year#182, 200), ENSURE_REQUIREMENTS, [plan_id=799]
 
 (27) ShuffleQueryStage
 Output [8]: [reg_year#182, count#235L, sum#236, count#237L, sum#238, count#239L, sum#240, count#241L]
@@ -242,7 +242,7 @@ Input [7]: [reg_year#182, n_reviews#66L, avg_stars#67, avg_strictness#68, pct_el
 
 (32) Exchange
 Input [6]: [reg_year#34, n_reviews#35L, avg_stars#36, avg_strictness#37, pct_elite#38, n_users_no_reviews#39L]
-Arguments: rangepartitioning(reg_year#34 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=831]
+Arguments: rangepartitioning(reg_year#34 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=875]
 
 (33) ShuffleQueryStage
 Output [6]: [reg_year#34, n_reviews#35L, avg_stars#36, avg_strictness#37, pct_elite#38, n_users_no_reviews#39L]
@@ -434,3 +434,5 @@ Output [6]: [reg_year#34, n_reviews#35L, avg_stars#36, avg_strictness#37, pct_el
 Arguments: isFinalPlan=true
 
 
+RESULT api=sql rep=2 seconds=13.31
+RESULT api=sql rep=3 seconds=13.32
