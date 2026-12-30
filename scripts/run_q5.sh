@@ -5,12 +5,12 @@
 #   1 executor  x 4 cores, 8 GB
 #   2 executors x 2 cores, 4 GB
 #   4 executors x 1 core,  2 GB
-# Ta INFO logs pane sto logs/, ta apotelesmata sto results_q5.txt
+# Ta INFO logs pane sto logs/, ta apotelesmata sto results/results_q5.txt
 #
 # TREXE TO SE EKSWTERIKO TERMINAL (oxi sto VS Code): i 1x8GB + driver 2GB thelei ~11 GB.
 
 cd /home/stavie/advdb
-mkdir -p logs
+mkdir -p logs results
 
 # executors cores mem
 CONFIGS=("1 4 8g" "2 2 4g" "4 1 2g")
@@ -24,11 +24,11 @@ for rep in 1 2 3; do
       --master spark://stavie-B650M-D3HP:7077 \
       --driver-memory 2g \
       --executor-cores "$cores" --executor-memory "$mem" --total-executor-cores 4 \
-      q5.py "$rep" "$label" 2> "logs/q5_${label}_${rep}.log" \
+      src/q5.py "$rep" "$label" 2> "logs/q5_${label}_${rep}.log" \
       || echo "FAILED $label rep=$rep"
   done
-done | tee results_q5.txt
+done | tee results/results_q5.txt
 
 echo
 echo "===== Xronoi ====="
-grep -E 'RESULT|FAILED' results_q5.txt
+grep -E 'RESULT|FAILED' results/results_q5.txt

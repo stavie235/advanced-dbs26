@@ -4,3 +4,10 @@ logs/
 .vscode/
 __pycache__/
 spark-lab.ipynb
+report_q1_q2.md 
+graphify-out 
+.gitignore
+03122037_03122056-2.pdf
+
+spark_ui_mirror/
+spark_ui_mirror.zip

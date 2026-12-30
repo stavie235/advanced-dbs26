@@ -1,9 +1,9 @@
 #!/bin/bash
 # Trexei kathe ekdoxi 3 fores, kathe fora se nea efarmogi.
-# Ta INFO logs pane sto logs/, ta apotelesmata sto results_q0.txt
+# Ta INFO logs pane sto logs/, ta apotelesmata sto results/results_q0.txt
 
 cd /home/stavie/advdb
-mkdir -p logs
+mkdir -p logs results
 
 SUBMIT="/opt/spark/bin/spark-submit \
   --master spark://stavie-B650M-D3HP:7077 \
@@ -13,10 +13,10 @@ SUBMIT="/opt/spark/bin/spark-submit \
 for mode in infer schema parquet; do
   for rep in 1 2 3; do
     echo ">>> $mode, epanalipsi $rep"
-    $SUBMIT compare_formats.py "$mode" "$rep" 2> "logs/q0_${mode}_${rep}.log"
+    $SUBMIT src/compare_formats.py "$mode" "$rep" 2> "logs/q0_${mode}_${rep}.log"
   done
-done | tee results_q0.txt
+done | tee results/results_q0.txt
 
 echo
 echo "===== Xronoi ====="
-grep RESULT results_q0.txt
+grep RESULT results/results_q0.txt

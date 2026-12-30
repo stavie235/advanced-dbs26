@@ -1,9 +1,9 @@
 #!/bin/bash
 # Query 1 (DataFrame): xwris / me cache, 3 epanalipseis i kathe mia, kathe fora se nea efarmogi.
-# Ta INFO logs pane sto logs/, ta apotelesmata sto results_q1_cache.txt
+# Ta INFO logs pane sto logs/, ta apotelesmata sto results/results_q1_cache.txt
 
 cd /home/stavie/advdb
-mkdir -p logs
+mkdir -p logs results
 
 SUBMIT="/opt/spark/bin/spark-submit \
   --master spark://stavie-B650M-D3HP:7077 \
@@ -13,10 +13,10 @@ SUBMIT="/opt/spark/bin/spark-submit \
 for mode in nocache cache; do
   for rep in 1 2 3; do
     echo ">>> $mode, epanalipsi $rep"
-    $SUBMIT q1_df_cache.py "$mode" "$rep" 2> "logs/q1_${mode}_${rep}.log"
+    $SUBMIT src/q1_df_cache.py "$mode" "$rep" 2> "logs/q1_${mode}_${rep}.log"
   done
-done | tee results_q1_cache.txt
+done | tee results/results_q1_cache.txt
 
 echo
 echo "===== Xronoi ====="
-grep RESULT results_q1_cache.txt
+grep RESULT results/results_q1_cache.txt
